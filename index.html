@@ -633,6 +633,7 @@
             {
                 id: "trolley_footbridge",
                 type: "deep",
+                followsQuestion: "trolley_classic",  // Always show after trolley_classic
                 label: "Thought Experiment",
                 text: "Same runaway trolley, same five people in danger. But now you're on a footbridge above the tracks, and the only way to stop the trolley is to push a large man standing next to you onto the tracks. His body would stop the trolley, saving the five, but he would die. Do you push him?",
                 options: [
@@ -1607,13 +1608,36 @@
             return shuffled;
         }
         
+        // Shuffle questions while keeping paired questions together
+        function shuffleWithPairs(questions) {
+            // Separate questions that follow others from independent questions
+            const followers = questions.filter(q => q.followsQuestion);
+            const independent = questions.filter(q => !q.followsQuestion);
+            
+            // Shuffle the independent questions
+            const shuffled = shuffleArray(independent);
+            
+            // Insert follower questions immediately after their parent
+            const result = [];
+            for (const q of shuffled) {
+                result.push(q);
+                // Find any questions that should follow this one
+                const followUp = followers.find(f => f.followsQuestion === q.id);
+                if (followUp) {
+                    result.push(followUp);
+                }
+            }
+            
+            return result;
+        }
+
         function startTest() {
             const deep = scenarios.filter(s => s.type === "deep");
             const medium = scenarios.filter(s => s.type === "medium");
             const quick = scenarios.filter(s => s.type === "quick");
             
             shuffledScenarios = [];
-            const shuffledDeep = shuffleArray(deep);
+            const shuffledDeep = shuffleWithPairs(deep);  // Use pair-aware shuffle
             const shuffledMedium = shuffleArray(medium);
             const shuffledQuick = shuffleArray(quick);
             
