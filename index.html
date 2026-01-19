@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's Your Life Philosophy?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-primary: #0d0d0d;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #252525;
+            --text-primary: #e8e6e3;
+            --text-secondary: #a39e93;
+            --text-muted: #6b6560;
+            --accent-gold: #c9a227;
+            --accent-gold-dim: #8a7019;
+            --accent-blue: #4a7c9b;
+            --accent-green: #5c8a4d;
+            --accent-red: #9b4a4a;
+            --accent-purple: #7a5c9b;
+        }
+        
+        body {
+            font-family: 'Crimson Pro', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header & Progress */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        .progress-container {
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            height: 6px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-gold-dim), var(--accent-gold));
+            transition: width 0.4s ease;
+            border-radius: 4px;
+        }
+        
+        .progress-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        
+        /* Screens */
+        .screen {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+        }
+        
+        .screen.active {
+            display: flex;
+        }
+        
+        /* Welcome Screen */
+        #welcome-screen {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .welcome-text {
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+        
+        .welcome-text p {
+            margin-bottom: 1rem;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Question Screen */
+        #question-screen {
+            justify-content: center;
+        }
+        
+        .scenario-container {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 3px solid var(--accent-gold-dim);
+        }
+        
+        .scenario-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-gold);
+            margin-bottom: 0.75rem;
+        }
+        
+        .scenario-text {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-height: 55vh;
+            overflow-y: auto;
+        }
+        
+        .option-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid transparent;
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-family: 'Crimson Pro', Georgia, serif;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option-btn:hover {
+            background: var(--bg-secondary);
+            border-color: var(--accent-gold-dim);
+            color: var(--text-primary);
+        }
+        
+        .option-btn:active {
+            transform: scale(0.99);
+        }
+        
+        .option-btn.selected {
+            background: var(--accent-gold-dim);
+            border-color: var(--accent-gold);
+            color: var(--text-primary);
+        }
+        
+        /* Quick Question Styling */
+        .quick-question .scenario-container {
+            padding: 1.5rem;
+            border-left-color: var(--accent-blue);
+        }
+        
+        .quick-question .scenario-label {
+            color: var(--accent-blue);
+        }
+        
+        .quick-question .scenario-text {
+            font-size: 1.15rem;
+        }
+        
+        /* Buttons */
+        .btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.85rem 2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+        }
+        
+        .btn-primary:hover {
+            background: #d4ad2c;
+            transform: translateY(-1px);
+        }
+        
+        .btn-primary:disabled {
+            background: var(--bg-tertiary);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-secondary);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--text-secondary);
+            color: var(--text-primary);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+        
+        /* Results Screen */
+        #results-screen {
+            align-items: center;
+        }
+        
+        .results-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .results-header h2 {
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+        
+        .philosophy-match {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            margin: 0 auto 2rem auto;
+            border: 1px solid var(--accent-gold-dim);
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .philosophy-match h3 {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .philosophy-name {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            font-weight: 400;
+        }
+        
+        .philosophy-description {
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        /* Axes Results */
+        .axes-container {
+            width: 100%;
+            max-width: 700px;
+        }
+        
+        .axis-section {
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .axis-section h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .axis-item {
+            margin-bottom: 1.5rem;
+            width: 100%;
+        }
+        
+        .axis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .axis-name {
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .axis-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+        
+        .axis-bar-container {
+            background: var(--bg-tertiary);
+            height: 24px;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .axis-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.6s ease;
+        }
+        
+        .axis-marker {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            border: 2px solid var(--bg-primary);
+            transition: left 0.6s ease;
+        }
+        
+        /* Triad (Triangle) Display - FIXED */
+        .triad-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+        
+        .triad-svg {
+            width: 100%;
+            max-width: 380px;
+        }
+        
+        .triad-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            fill: var(--text-secondary);
+            text-anchor: middle;
+        }
+        
+        .triad-point {
+            fill: var(--accent-gold);
+            transition: cx 0.6s ease, cy 0.6s ease;
+        }
+        
+        .triad-triangle {
+            fill: rgba(201, 162, 39, 0.05);
+            stroke: var(--text-muted);
+            stroke-width: 1.5;
+        }
+        
+        /* Multi-bar for authority source */
+        .multi-bar-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .multi-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .multi-bar-label {
+            width: 90px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-align: right;
+        }
+        
+        .multi-bar-track {
+            flex: 1;
+            height: 12px;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .multi-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.6s ease;
+        }
+        
+        .multi-bar-fill.reason { background: var(--accent-blue); }
+        .multi-bar-fill.nature { background: var(--accent-green); }
+        .multi-bar-fill.sentiment { background: var(--accent-red); }
+        .multi-bar-fill.society { background: var(--accent-purple); }
+        .multi-bar-fill.divine { background: var(--accent-gold); }
+        
+        /* Religious resonance bar colors */
+        .multi-bar-fill.christianity { background: #C9B037; }
+        .multi-bar-fill.judaism { background: #4169E1; }
+        .multi-bar-fill.islam { background: #006400; }
+        .multi-bar-fill.buddhism { background: #FF8C00; }
+        .multi-bar-fill.hinduism { background: #DC143C; }
+        .multi-bar-fill.secular { background: #708090; }
+        
+        /* Moral Circle Visualization - IMPROVED */
+        .circle-viz {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 1rem 0;
+        }
+        
+        .circle-rings {
+            position: relative;
+            width: 280px;
+            height: 280px;
+        }
+        
+        .circle-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid var(--bg-tertiary);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 8px;
+        }
+        
+        .circle-ring.active {
+            border-color: var(--accent-gold);
+            background: rgba(201, 162, 39, 0.08);
+        }
+        
+        .circle-ring .ring-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .circle-ring.active .ring-label {
+            color: var(--accent-gold);
+        }
+        
+        .circle-ring.r1 { width: 56px; height: 56px; top: 112px; left: 112px; font-size: 0.6rem; }
+        .circle-ring.r2 { width: 112px; height: 112px; top: 84px; left: 84px; }
+        .circle-ring.r3 { width: 168px; height: 168px; top: 56px; left: 56px; }
+        .circle-ring.r4 { width: 224px; height: 224px; top: 28px; left: 28px; }
+        .circle-ring.r5 { width: 280px; height: 280px; top: 0; left: 0; }
+        
+        /* Footer */
+        .results-footer {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease forwards;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .scenario-text {
+                font-size: 1.1rem;
+            }
+            
+            .option-btn {
+                font-size: 1rem;
+                padding: 0.85rem 1rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .nav-buttons .btn {
+                width: 100%;
+            }
+            
+            .circle-rings {
+                width: 240px;
+                height: 240px;
+            }
+            
+            .circle-ring.r1 { width: 48px; height: 48px; top: 96px; left: 96px; }
+            .circle-ring.r2 { width: 96px; height: 96px; top: 72px; left: 72px; }
+            .circle-ring.r3 { width: 144px; height: 144px; top: 48px; left: 48px; }
+            .circle-ring.r4 { width: 192px; height: 192px; top: 24px; left: 24px; }
+            .circle-ring.r5 { width: 240px; height: 240px; top: 0; left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>What's Your Life Philosophy?</h1>
+            <p class="subtitle">A journey through thought experiments to discover your ethical worldview</p>
+            <div class="progress-container" id="progress-container" style="display: none;">
+                <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+            </div>
+            <p class="progress-text" id="progress-text" style="display: none;">Question 1 of 30</p>
+        </header>
+        
+        <!-- Welcome Screen -->
+        <div class="screen active" id="welcome-screen">
+            <div class="welcome-text">
+                <p>You'll be presented with a series of scenarios and questions designed to reveal how you think about ethics, meaning, and the good life.</p>
+                <p>There are no right or wrong answers, only your honest intuitions. Some questions present difficult dilemmas; others ask what you genuinely believe.</p>
+                <p>Take your time with the deeper scenarios. Your results will show where you fall on several philosophical spectrums and which traditions your views most closely align with.</p>
+            </div>
+            <button class="btn btn-primary" onclick="startTest()">Begin the Journey</button>
+        </div>
+        
+        <!-- Question Screen -->
+        <div class="screen" id="question-screen">
+            <div id="question-content"></div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" id="back-btn" onclick="previousQuestion()">Back</button>
+                <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>Continue</button>
+            </div>
+        </div>
+        
+        <!-- Results Screen -->
+        <div class="screen" id="results-screen">
+            <div class="results-header">
+                <h2>Your Philosophical Profile</h2>
+            </div>
+            <div id="results-content"></div>
+            <div class="results-footer">
+                <button class="btn btn-secondary" onclick="restartTest()">Take Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // SCENARIOS DATABASE
+        // ============================================
+        
+        const scenarios = [
+            // === DEEP THOUGHT EXPERIMENTS ===
+            
+            {
+                id: "trolley_classic",
+                type: "deep",
+                label: "Thought Experiment",
+                text: "A runaway trolley is speeding toward five workers on the track who cannot escape. You're standing next to a lever that can divert the trolley to a side track, where only one worker stands. If you pull the lever, the trolley will kill one person instead of five. Do you pull the lever?",
+                options: [
+                    { 
+                        text: "Yes. Saving five lives at the cost of one is clearly the right choice.",
+                        effects: { consequentialism: 0.15, constraints: -0.1 }
+                    },
+                    { 
+                        text: "No. I didn't put those five in danger, but pulling makes me responsible for killing one.",
+                        effects: { deontology: 0.15, constraints: 0.15 }
+                    },
+                    { 
+                        text: "I'd pull it, but I'd feel deeply conflicted. Both choices involve loss.",
+                        effects: { consequentialism: 0.08, pluralism: 0.15 }
+                    },
+                    { 
+                        text: "This isn't my decision to make. I would pray or defer to a higher wisdom.",
+                        effects: { authority_divine: 0.15, virtue: 0.1 }
+                    }
+                ]
+            },
+            {
+                id: "trolley_footbridge",
+                type: "deep",
+                label: "Thought Experiment",
+                text: "Same runaway trolley, same five people in danger. But now you're on a footbridge above the tracks, and the only way to stop the trolley is to push a large man standing next to you onto the tracks. His body would stop the trolley, saving the five, but he would die. Do you push him?",
+                options: [
+                    { 
+                        text: "Yes. Five lives versus one: the math is the same as the lever.",
+                        effects: { consequentialism: 0.2, constraints: -0.2 }
+                    },
+                    { 
+                        text: "No. Using someone as a mere means to an end is fundamentally wrong.",
+                        effects: { deontology: 0.2, constraints: 0.2 }
+                    },
+                    { 
+                        text: "No. Something deep in me rejects this, even if I can't fully articulate why.",
+                        effects: { virtue: 0.15, authority_sentiment: 0.1, constraints: 0.1 }
+                    },
+                    { 
+                        text: "No. The sanctity of human life means I cannot directly take an innocent life.",
+                        effects: { authority_divine: 0.1, deontology: 0.15, constraints: 0.2 }
+                    },
+                    { 
+                        text: "The difference between acting and causing matters morally. Pushing is different from redirecting.",
+                        effects: { deontology: 0.15, pluralism: 0.1 }
+                    }
+                ]
+            },
+            {
+                id: "surgeon",
+                type: "deep",
+                label: "Thought Experiment",
+                text: "A surgeon has five patients dying from organ failure. A healthy visitor to the hospital could provide all five organs needed. If the surgeon secretly kills this visitor and harvests their organs, five people live instead of one. No one would ever know. Ethically, should the surgeon do it?",
+                options: [
+                    { 
+                        text: "Yes. Five lives outweigh one. If the math is certain, maximizing lives saved is the right thing to do.",
+                        effects: { consequentialism: 0.25, constraints: -0.2, moral_circle: 0.1 }
+                    },
+                    { 
+                        text: "No. This is murder. Intentionally killing an innocent person is absolutely wrong, regardless of consequences.",
+                        effects: { deontology: 0.2, constraints: 0.25 }
+                    },
+                    { 
+                        text: "No. A virtuous doctor would never do this. It corrupts character and betrays the trust essential to medicine.",
+                        effects: { virtue: 0.2, constraints: 0.15, authority_nature: 0.1 }
+                    },
+                    { 
+                        text: "No. Human life is sacred. We are not permitted to play God by deciding who lives and dies.",
+                        effects: { authority_divine: 0.15, constraints: 0.2, deontology: 0.1 }
+                    }
+                ]
+            },
+            {
+                id: "lying_murderer",
+                type: "deep",
+                label: "Thought Experiment",
+                text: "A murderer comes to your door asking where your friend is hiding. You know your friend is in the basement. Is it wrong to lie to the murderer?",
+                options: [
+                    { 
+                        text: "Lying is clearly justified here. It prevents a greater harm.",
+                        effects: { consequentialism: 0.15, constraints: -0.1 }
+                    },
+                    { 
+                        text: "Lying is wrong in principle, but protecting life takes precedence. A tragic conflict.",
+                        effects: { deontology: 0.1, pluralism: 0.2 }
+                    },
+                    { 
+                        text: "A loyal, courageous friend would obviously lie here. That's what good character demands.",
+                        effects: { virtue: 0.2, constraints: -0.1 }
+                    },
+                    { 
+                        text: "I would trust that doing the right thing (not lying) will work out, even if I can't see how.",
+                        effects: { authority_divine: 0.15, deontology: 0.15, constraints: 0.15 }
+                    }
+                ]
+            },
+            {
+                id: "animal_suffering",
+                type: "deep",
+                label: "Deep Question",
+                text: "A factory farm causes significant suffering to thousands of animals to produce affordable meat. How should we weigh animal suffering against human interests like taste, convenience, and cost?",
+                options: [
+                    { 
+                        text: "Species is morally arbitrary. Animal suffering matters equally to human suffering.",
+                        effects: { moral_circle: 0.3, consequentialism: 0.1, authority_reason: 0.1 }
+                    },
+                    { 
+                        text: "Animals matter, but humans have priority. Modest welfare improvements are enough.",
+                        effects: { moral_circle: 0.1, pluralism: 0.1 }
+                    },
+                    { 
+                        text: "Human interests come first. Animals don't have the same moral status as humans.",
+                        effects: { moral_circle: -0.1 }
+                    },
+                    { 
+                        text: "We are stewards of creation and should treat animals humanely, but they exist within a natural order of life and death.",
+                        effects: { authority_divine: 0.15, authority_nature: 0.1, moral_circle: 0.05 }
+                    }
+                ]
+            },
+            
+            // === MEDIUM QUESTIONS ===
+            
+            {
+                id: "civil_disobedience",
+                type: "medium",
+                label: "Scenario",
+                text: "A law is unjust but democratically enacted. Is it ever morally right to break it?",
+                options: [
+                    { 
+                        text: "Yes. Unjust laws should be disobeyed. Morality trumps legality.",
+                        effects: { realism: 0.15, constraints: 0.1 }
+                    },
+                    { 
+                        text: "Only through proper channels. The democratic process must be respected.",
+                        effects: { authority_society: 0.2 }
+                    },
+                    { 
+                        text: "It depends on how unjust and what the consequences of disobedience would be.",
+                        effects: { consequentialism: 0.1, pluralism: 0.15 }
+                    },
+                    { 
+                        text: "We must obey just laws, but unjust laws are not truly laws at all.",
+                        effects: { authority_nature: 0.15, realism: 0.1 }
+                    },
+                    { 
+                        text: "There is a higher law we answer to. Civil disobedience can be a moral duty.",
+                        effects: { authority_divine: 0.15, realism: 0.1 }
+                    }
+                ]
+            },
+            {
+                id: "white_lie",
+                type: "medium",
+                label: "Scenario",
+                text: "Your friend asks if you like their new haircut. You don't. Do you tell the truth?",
+                options: [
+                    { 
+                        text: "Yes. Honesty is a duty, even when uncomfortable.",
+                        effects: { deontology: 0.15, constraints: 0.1 }
+                    },
+                    { 
+                        text: "No. A small lie to protect their feelings does no real harm.",
+                        effects: { consequentialism: 0.15 }
+                    },
+                    { 
+                        text: "I'd find something genuine to compliment. Kindness and honesty together.",
+                        effects: { virtue: 0.2 }
+                    },
+                    { 
+                        text: "Depends what they really want. Sometimes people seek support, not critique.",
+                        effects: { authority_sentiment: 0.15, pluralism: 0.1 }
+                    }
+                ]
+            },
+            
+            // === QUICK QUESTIONS ===
+            
+            {
+                id: "quick_ends_means",
+                type: "quick",
+                label: "Quick Response",
+                text: "\"The ends justify the means.\" Your reaction?",
+                options: [
+                    { text: "Generally true. Outcomes are what matter", effects: { consequentialism: 0.15, constraints: -0.15 } },
+                    { text: "Sometimes true, for important enough ends", effects: { pluralism: 0.1 } },
+                    { text: "Generally false. Some means are wrong regardless of ends", effects: { deontology: 0.15, constraints: 0.15 } },
+                    { text: "False. How we act shapes who we become", effects: { virtue: 0.15, constraints: 0.1 } },
+                    { text: "False. We should do what's right and trust that good will come", effects: { authority_divine: 0.1, deontology: 0.1 } }
+                ]
+            },
+            {
+                id: "quick_moral_progress",
+                type: "quick",
+                label: "Quick Response",
+                text: "Have we made genuine moral progress over centuries (ending slavery, expanding rights), or just changed preferences?",
+                options: [
+                    { text: "Real progress. We've gotten better at seeing moral truths", effects: { realism: 0.2 } },
+                    { text: "Changed values, not progress. Different times, different norms", effects: { anti_realism: 0.2 } },
+                    { text: "Progress in some ways, regression in others", effects: { pluralism: 0.15 } }
+                ]
+            },
+            {
+                id: "quick_partiality",
+                type: "quick",
+                label: "Quick Response",
+                text: "Is it morally okay to favor your own family over strangers, or should we treat everyone equally?",
+                options: [
+                    { text: "Family comes first. Partiality is natural and right", effects: { moral_circle: -0.1, virtue: 0.1 } },
+                    { text: "Some partiality is okay, but we also owe strangers basic concern", effects: { moral_circle: 0.1, pluralism: 0.1 } },
+                    { text: "We should try to weigh everyone's interests equally", effects: { moral_circle: 0.2, consequentialism: 0.1 } },
+                    { text: "Special relationships carry special duties. That's part of what makes them valuable", effects: { virtue: 0.15, collectivism: 0.1 } }
+                ]
+            },
+            {
+                id: "quick_rules_vs_judgement",
+                type: "quick",
+                label: "Quick Response",
+                text: "Is it better to follow moral rules consistently, or to use judgment for each situation?",
+                options: [
+                    { text: "Consistent rules. They prevent rationalization and bias", effects: { deontology: 0.15, constraints: 0.1 } },
+                    { text: "Situational judgment. Context always matters", effects: { virtue: 0.1, consequentialism: 0.1 } },
+                    { text: "Rules as guidelines, but wise exceptions sometimes needed", effects: { pluralism: 0.15, virtue: 0.1 } },
+                    { text: "Principles are necessary, but love fulfills and transcends them", effects: { authority_divine: 0.1, virtue: 0.1 } }
+                ]
+            },
+            {
+                id: "quick_nature_guide",
+                type: "quick",
+                label: "Quick Response",
+                text: "Can nature teach us how to live well?",
+                options: [
+                    { text: "Yes. There's a natural order we should align with", effects: { authority_nature: 0.2 } },
+                    { text: "Somewhat. Our nature gives hints, but isn't destiny", effects: { authority_nature: 0.1, pluralism: 0.1 } },
+                    { text: "No. Nature is indifferent; we must create our own path", effects: { anti_realism: 0.15 } },
+                    { text: "Nature reflects deeper wisdom we can learn from", effects: { authority_divine: 0.1, authority_nature: 0.1 } }
+                ]
+            },
+            {
+                id: "quick_moral_disagreement",
+                type: "quick",
+                label: "Quick Response",
+                text: "When two people disagree about a moral issue, are they disagreeing about facts or just expressing different preferences?",
+                options: [
+                    { text: "Facts. At least one of them is mistaken about moral reality", effects: { realism: 0.2 } },
+                    { text: "Preferences. Morality is ultimately subjective", effects: { anti_realism: 0.2 } },
+                    { text: "Depends on the issue. Some factual, some preferential", effects: { pluralism: 0.15 } },
+                    { text: "They may be seeing different aspects of a complex truth", effects: { pluralism: 0.1, virtue: 0.1 } }
+                ]
+            },
+            {
+                id: "quick_perfect_imperfect",
+                type: "quick",
+                label: "Quick Response",
+                text: "Which is more important: never doing anything wrong, or actively doing good?",
+                options: [
+                    { text: "Never doing wrong. First, do no harm", effects: { deontology: 0.15, constraints: 0.1 } },
+                    { text: "Actively doing good. It's not enough to just avoid harm", effects: { consequentialism: 0.15 } },
+                    { text: "Both are essential parts of a good life", effects: { virtue: 0.1, pluralism: 0.1 } }
+                ]
+            },
+            
+            // === NEW QUESTIONS FOR BETTER DISCRIMINATION ===
+            
+            {
+                id: "source_of_morality",
+                type: "quick",
+                label: "Quick Response",
+                text: "Where do moral truths ultimately come from?",
+                options: [
+                    { text: "Pure reason. Morality can be derived through logic alone", effects: { authority_reason: 0.25, realism: 0.15, deontology: 0.1 } },
+                    { text: "Divine command or transcendent source", effects: { authority_divine: 0.25, realism: 0.15 } },
+                    { text: "Human nature and what helps us flourish", effects: { authority_nature: 0.2, virtue: 0.15 } },
+                    { text: "Our feelings and moral intuitions", effects: { authority_sentiment: 0.2, anti_realism: 0.1 } },
+                    { text: "Social agreement and cultural development", effects: { authority_society: 0.2, anti_realism: 0.1, collectivism: 0.1 } },
+                    { text: "There are no moral truths. We create our own values", effects: { anti_realism: 0.25, individualism: 0.15, human_problem_meaninglessness: 0.1 } }
+                ]
+            },
+            {
+                id: "historical_figures",
+                type: "quick",
+                label: "Quick Response",
+                text: "Should we judge historical figures by today's moral standards?",
+                options: [
+                    { text: "Yes. Moral truths don't change. Slave owners were wrong then and now.", effects: { realism: 0.2, authority_reason: 0.1 } },
+                    { text: "Partially. Some things were always wrong, but context matters", effects: { pluralism: 0.15, virtue: 0.1 } },
+                    { text: "No. Morality is relative to time and place", effects: { anti_realism: 0.2, authority_society: 0.15 } },
+                    { text: "Judge the system, not the individuals trapped in it", effects: { collectivism: 0.15, authority_society: 0.1 } },
+                    { text: "Only God can truly judge. Humans are limited", effects: { authority_divine: 0.15, constraints: 0.1 } }
+                ]
+            },
+            {
+                id: "nature_value",
+                type: "quick",
+                label: "Quick Response",
+                text: "Does nature have value beyond its usefulness to humans?",
+                options: [
+                    { text: "Yes. All sentient beings have inherent value", effects: { moral_circle: 0.2, consequentialism: 0.1, rel_secular: 0.05 } },
+                    { text: "Yes. Nature is sacred and deserves reverence", effects: { authority_divine: 0.1, authority_nature: 0.2, rel_hinduism: 0.1 } },
+                    { text: "Yes. Nature expresses a cosmic order we should respect", effects: { authority_nature: 0.2, realism: 0.1 } },
+                    { text: "No. Value exists only for beings who can value things", effects: { authority_sentiment: 0.1, individualism: 0.1 } },
+                    { text: "Nature has value because we assign it value", effects: { anti_realism: 0.15, authority_society: 0.1 } }
+                ]
+            },
+            {
+                id: "utopia_question",
+                type: "deep",
+                label: "Thought Experiment",
+                text: "If we could create a perfect society, what would be its foundation?",
+                options: [
+                    { text: "Maximizing happiness and minimizing suffering for all", effects: { consequentialism: 0.2, monism: 0.15, moral_circle: 0.1 } },
+                    { text: "Protecting individual rights and freedoms", effects: { deontology: 0.1, individualism: 0.2, constraints: 0.1 } },
+                    { text: "Cultivating virtue and excellence in citizens", effects: { virtue: 0.2, authority_nature: 0.1, monism: 0.1, collectivism: 0.15 } },
+                    { text: "Following divine law and honoring the sacred", effects: { authority_divine: 0.2, realism: 0.1 } },
+                    { text: "Utopia is impossible. Human nature is too flawed", effects: { human_problem_alienation: 0.1, rel_christianity: 0.1 } },
+                    { text: "Utopian thinking is dangerous. We should focus on preventing harm", effects: { pluralism: 0.15, constraints: 0.1 } }
+                ]
+            },
+            {
+                id: "forgiveness_ethics",
+                type: "quick",
+                label: "Quick Response",
+                text: "Is forgiveness always morally required?",
+                options: [
+                    { text: "No. Some wrongs are unforgivable, and justice comes first", effects: { deontology: 0.15, constraints: 0.1 } },
+                    { text: "Yes. Forgiveness is a divine command and essential for healing", effects: { authority_divine: 0.2, rel_christianity: 0.15 } },
+                    { text: "Forgiveness is wise because holding grudges harms yourself", effects: { virtue: 0.15, human_problem_craving: 0.1 } },
+                    { text: "It depends on whether the wrongdoer has repented", effects: { pluralism: 0.1, virtue: 0.1, rel_judaism: 0.1 } },
+                    { text: "Forgiveness is personal. There's no universal requirement", effects: { individualism: 0.15, anti_realism: 0.1 } }
+                ]
+            },
+            {
+                id: "moral_luck_deep",
+                type: "deep",
+                label: "Thought Experiment",
+                text: "Two drivers get drunk and drive home. One arrives safely. The other hits and kills a child who darted into the street. Both made the same irresponsible choice, but only one caused a death. Is the driver who killed someone more morally blameworthy?",
+                options: [
+                    { text: "Yes. Outcomes matter. Causing actual harm is worse than merely risking it", effects: { consequentialism: 0.2 } },
+                    { text: "No. They made the same choice and took the same risk. Luck shouldn't affect moral judgment", effects: { deontology: 0.2, authority_reason: 0.1 } },
+                    { text: "The one who hit someone should feel worse, even if they weren't 'more wrong'", effects: { authority_sentiment: 0.15, virtue: 0.1 } },
+                    { text: "Both are equally guilty in God's eyes. Only humans judge by outcomes", effects: { authority_divine: 0.15, deontology: 0.1, rel_christianity: 0.1 } },
+                    { text: "Character matters most. A virtuous person wouldn't have driven drunk at all", effects: { virtue: 0.2 } }
+                ]
+            },
+            {
+                id: "self_sacrifice_kidney",
+                type: "deep",
+                label: "Thought Experiment",
+                text: "Your kidney is a match for a stranger who will die without a transplant. Donating would save their life with minimal risk to you, but you'd face some pain and recovery time. Are you morally obligated to donate?",
+                options: [
+                    { text: "Yes. If you can save a life at minor cost to yourself, you're obligated to do so", effects: { consequentialism: 0.2, moral_circle: 0.15 } },
+                    { text: "No. Your body is your own, and no one can be forced to sacrifice for others", effects: { deontology: 0.15, individualism: 0.15 } },
+                    { text: "It would be generous but not obligatory. Heroic virtue goes beyond duty", effects: { virtue: 0.2, pluralism: 0.1 } },
+                    { text: "Such sacrifice is a sacred calling, guided by divine love, not mere obligation", effects: { authority_divine: 0.2, rel_christianity: 0.1 } },
+                    { text: "Our bodies are not truly 'ours.' Attachment to them causes suffering", effects: { human_problem_craving: 0.15, rel_buddhism: 0.1 } }
+                ]
+            },
+            {
+                id: "root_of_wrongdoing",
+                type: "quick",
+                label: "Quick Response",
+                text: "Why do people do wrong or harmful things?",
+                options: [
+                    { text: "Ignorance. They don't truly understand what's good. No one knowingly chooses evil.", effects: { human_problem_ignorance: 0.25, virtue: 0.1, authority_reason: 0.1 } },
+                    { text: "Weakness of will. We know the good but fail to do it due to temptation or weakness", effects: { virtue: 0.15, human_problem_alienation: 0.1 } },
+                    { text: "Attachment and desire. Craving and grasping lead us astray from wisdom", effects: { human_problem_craving: 0.25, rel_buddhism: 0.1 } },
+                    { text: "Sin and separation from God. We've fallen from grace and need redemption", effects: { human_problem_alienation: 0.2, authority_divine: 0.15, rel_christianity: 0.1 } },
+                    { text: "Social conditions. Injustice, oppression, and bad systems corrupt people", effects: { human_problem_injustice: 0.2, collectivism: 0.1, authority_society: 0.1 } },
+                    { text: "There's no 'wrong.' Morality is just opinion, and people act on their interests", effects: { anti_realism: 0.2, human_problem_meaninglessness: 0.1 } }
+                ]
+            },
+            {
+                id: "individual_vs_community",
+                type: "quick",
+                label: "Quick Response",
+                text: "When individual interests conflict with the common good, which should typically take priority?",
+                options: [
+                    { text: "Individual rights. Society exists to serve individuals, not the reverse", effects: { individualism: 0.25, deontology: 0.1 } },
+                    { text: "The common good. We're social beings and individual flourishing depends on community", effects: { collectivism: 0.35, virtue: 0.1 } },
+                    { text: "It depends on the situation. Both have legitimate claims that must be balanced", effects: { pluralism: 0.2 } },
+                    { text: "Personal virtue mediates. A good person harmonizes their interests with the community", effects: { virtue: 0.2, collectivism: 0.15 } },
+                    { text: "God's law transcends both. Follow divine guidance regardless of individual or collective interests", effects: { authority_divine: 0.2, constraints: 0.1 } }
+                ]
+            },
+            {
+                id: "moral_circle_scope",
+                type: "quick",
+                label: "Quick Response",
+                text: "Whose interests should we take into moral consideration?",
+                options: [
+                    { text: "All sentient beings capable of suffering. Species is morally irrelevant", effects: { moral_circle: 0.35, consequentialism: 0.1 } },
+                    { text: "All humans equally. Humanity has special moral status, but all people count equally", effects: { moral_circle: 0.2, deontology: 0.1 } },
+                    { text: "All humans, but with special duties to our communities and loved ones", effects: { moral_circle: 0.1, virtue: 0.1, collectivism: 0.15 } },
+                    { text: "Primarily my community and nation. We can't truly care equally for distant strangers", effects: { moral_circle: -0.1, collectivism: 0.25 } },
+                    { text: "Primarily family and close relationships. Impersonal ethics misses what matters most", effects: { moral_circle: -0.15, authority_sentiment: 0.15 } },
+                    { text: "All of creation reflects the divine. Everything deserves reverence", effects: { moral_circle: 0.25, authority_divine: 0.15, authority_nature: 0.1 } }
+                ]
+            },
+            {
+                id: "value_monism_pluralism",
+                type: "deep",
+                label: "Core Value Question",
+                text: "Is there one supreme good in life, or are there many genuine goods that can sometimes conflict?",
+                options: [
+                    { text: "One supreme good: virtue/character. Everything else is secondary.", effects: { monism: 1.0, virtue: 0.1, authority_nature: 0.1 } },
+                    { text: "One supreme good: happiness/well-being. Other things are good only as means.", effects: { monism: 0.9, consequentialism: 0.15 } },
+                    { text: "One supreme good: following duty/moral law. Consequences are secondary.", effects: { monism: 0.8, deontology: 0.15 } },
+                    { text: "Many genuine goods (virtue, knowledge, friendship, pleasure) that can tragically conflict.", effects: { pluralism: 0.9, virtue: 0.1 } },
+                    { text: "There is no 'good' in any objective sense. We create our own values.", effects: { anti_realism: 0.2, pluralism: 0.3 } },
+                    { text: "One supreme good: loving God/following divine will.", effects: { monism: 0.8, authority_divine: 0.2 } }
+                ]
+            }
+        ];
+        
+        // ============================================
+        // PHILOSOPHY MATCHING DATABASE
+        // ============================================
+        
+        const philosophies = [
+            {
+                id: "utilitarianism",
+                name: "Utilitarianism",
+                description: "You believe the right action is the one that produces the most good for the most beings. Outcomes matter most.",
+                matches: { consequentialism: 0.7, moral_circle: 0.6, constraints: -0.3 },
+                thinkers: "John Stuart Mill, Peter Singer, Jeremy Bentham"
+            },
+            {
+                id: "kantianism",
+                name: "Kantian Ethics",
+                description: "You believe in universal moral laws derived from reason. Some actions are absolutely wrong, regardless of consequences.",
+                matches: { deontology: 0.7, constraints: 0.6, realism: 0.4, authority_reason: 0.5 },
+                thinkers: "Immanuel Kant, Christine Korsgaard"
+            },
+            {
+                id: "virtue_ethics",
+                name: "Virtue Ethics",
+                description: "You believe being a good person is about cultivating excellent character traits and practical wisdom.",
+                matches: { virtue: 0.7, pluralism: 0.4 },
+                thinkers: "Aristotle, Philippa Foot, Alasdair MacIntyre"
+            },
+            {
+                id: "stoicism",
+                name: "Stoicism",
+                description: "You believe virtue is the only true good, and we should accept what we cannot control while focusing on our own character.",
+                matches: { virtue: 0.6, monism: 0.5, realism: 0.4, authority_nature: 0.5, authority_reason: 0.4 },
+                thinkers: "Marcus Aurelius, Epictetus, Seneca"
+            },
+            {
+                id: "existentialism",
+                name: "Existentialism",
+                description: "You believe meaning and values are created through our choices. We are radically free and responsible for who we become.",
+                matches: { anti_realism: 0.5, human_problem_meaninglessness: 0.5, individualism: 0.4 },
+                thinkers: "Jean-Paul Sartre, Simone de Beauvoir, Albert Camus"
+            },
+            {
+                id: "care_ethics",
+                name: "Care Ethics",
+                description: "You believe morality is fundamentally about caring relationships and responding to the needs of particular others.",
+                matches: { virtue: 0.4, authority_sentiment: 0.6, collectivism: 0.3 },
+                thinkers: "Carol Gilligan, Nel Noddings, Virginia Held"
+            },
+            {
+                id: "natural_law",
+                name: "Natural Law Theory",
+                description: "You believe moral truths can be discovered through reason and are grounded in human nature or the natural order.",
+                matches: { realism: 0.6, authority_nature: 0.6, virtue: 0.4 },
+                thinkers: "Thomas Aquinas, John Finnis"
+            },
+            {
+                id: "divine_command",
+                name: "Theistic Ethics",
+                description: "You believe morality is grounded in transcendent reality (God, the sacred, or cosmic purpose), giving ethics ultimate foundation.",
+                matches: { authority_divine: 0.7, realism: 0.5, constraints: 0.3 },
+                thinkers: "Augustine, C.S. Lewis, Kierkegaard"
+            },
+            {
+                id: "contractualism",
+                name: "Contractualism",
+                description: "You believe morality is about principles that no one could reasonably reject as a basis for social cooperation.",
+                matches: { authority_reason: 0.5, authority_society: 0.5, deontology: 0.4 },
+                thinkers: "T.M. Scanlon, John Rawls"
+            },
+            {
+                id: "effective_altruism",
+                name: "Effective Altruism",
+                description: "You believe we should use evidence and reason to do the most good possible, often prioritizing global and long-term causes.",
+                matches: { consequentialism: 0.7, moral_circle: 0.8, authority_reason: 0.4, time_horizon: 0.4 },
+                thinkers: "Peter Singer, William MacAskill"
+            },
+            {
+                id: "buddhist_ethics",
+                name: "Buddhist-Inspired Ethics",
+                description: "You believe suffering arises from craving and attachment. The path to flourishing is through mindfulness and compassion.",
+                matches: { human_problem_craving: 0.7, moral_circle: 0.5, virtue: 0.4 },
+                thinkers: "Thich Nhat Hanh, the Dalai Lama"
+            },
+            {
+                id: "communitarianism",
+                name: "Communitarianism",
+                description: "You believe moral values arise from community and tradition. The common good matters, not just individual rights.",
+                matches: { collectivism: 0.6, authority_society: 0.5, virtue: 0.3 },
+                thinkers: "Alasdair MacIntyre, Michael Sandel, Charles Taylor"
+            },
+            {
+                id: "libertarianism",
+                name: "Libertarian Ethics",
+                description: "You believe individual rights and freedoms are paramount. People should be free to live as they choose without interference.",
+                matches: { individualism: 0.7, deontology: 0.4, constraints: 0.4 },
+                thinkers: "Robert Nozick, John Locke"
+            },
+            {
+                id: "moral_pluralism",
+                name: "Moral Pluralism",
+                description: "You believe there are multiple irreducible moral values that can genuinely conflict. Ethics requires balancing competing goods.",
+                matches: { pluralism: 0.8 },
+                thinkers: "Isaiah Berlin, Bernard Williams, W.D. Ross"
+            },
+            {
+                id: "sentimentalism",
+                name: "Moral Sentimentalism",
+                description: "You believe morality is grounded in human emotions (empathy, care, and moral sense). Our feelings guide us to what matters.",
+                matches: { authority_sentiment: 0.7, anti_realism: 0.3, authority_nature: 0.3 },
+                thinkers: "David Hume, Adam Smith, Michael Slote"
+            }
+        ];
+        
+        // ============================================
+        // PROFILE-BASED PHILOSOPHY MATCHING
+        // ============================================
+        // This matches philosophies based on the specific combination of dimensions
+        // rather than just weighted scoring
+        
+        const philosophyProfiles = [
+            {
+                id: "stoicism",
+                name: "Stoicism",
+                image: "images/Stoicism.png",
+                description: "You believe virtue is the only true good. Through reason and acceptance of what you cannot control, you seek tranquility and moral excellence. Your views align with the ancient Stoics who taught that wisdom lies in understanding nature's order.",
+                thinkers: "Marcus Aurelius, Epictetus, Seneca",
+                criteria: {
+                    ethicalApproach: "virtue",           // Primary approach is virtue
+                    metaethics: "realist",               // Moral facts exist in nature
+                    constraints: "moderate_or_strong",   // Some acts are always wrong
+                    authority: "nature",                 // Moral knowledge from natural order
+                    valueStructure: "monist",            // One supreme good (virtue)
+                    humanProblem: "ignorance"            // We do wrong from not knowing better
+                },
+                priority: 10  // Higher = matched first when criteria overlap
+            },
+            {
+                id: "aristotelian_virtue",
+                name: "Aristotelian Virtue Ethics",
+                image: "images/Aristotelian Virtue Ethics.png",
+                description: "You believe in cultivating excellent character through practical wisdom (phronesis). Multiple goods, including friendship, knowledge, pleasure, and virtue, contribute to human flourishing. Ethics requires discernment in particular situations, guided by experience and good judgment.",
+                thinkers: "Aristotle, Philippa Foot, Alasdair MacIntyre",
+                criteria: {
+                    ethicalApproach: "virtue",
+                    metaethics: "realist",
+                    constraints: "moderate",
+                    authority: "nature",
+                    valueStructure: "pluralist"
+                },
+                priority: 9
+            },
+            {
+                id: "kantianism",
+                name: "Kantian Ethics",
+                image: "images/Kantian Ethics.png",
+                description: "You believe morality is grounded in reason alone. The categorical imperative demands we act only on principles we could will to be universal laws. Some actions are absolutely wrong, and consequences can never justify using people merely as means.",
+                thinkers: "Immanuel Kant, Christine Korsgaard, Onora O'Neill",
+                criteria: {
+                    ethicalApproach: "deontology",
+                    metaethics: "realist",
+                    constraints: "strong",
+                    authority: "reason",
+                    individualCollective: "individualist"
+                },
+                priority: 10
+            },
+            {
+                id: "utilitarianism",
+                name: "Utilitarianism",
+                image: "images/Utilitarianism.png",
+                description: "You believe the right action is whatever produces the most good (happiness, well-being) for the most beings. Outcomes matter most, so we should impartially maximize welfare, considering all sentient creatures equally.",
+                thinkers: "John Stuart Mill, Jeremy Bentham, Peter Singer",
+                criteria: {
+                    ethicalApproach: "consequentialism",
+                    constraints: "weak",
+                    moralCircle: "wide",
+                    valueStructure: "monist"
+                },
+                priority: 9
+            },
+            {
+                id: "effective_altruism",
+                name: "Effective Altruism",
+                image: "images/Effective Altruism.png",
+                description: "You believe we should use evidence and reason to do the most good possible. This often means prioritizing global causes, future generations, and interventions with the highest impact per dollar. Impartiality and scope-sensitivity guide your giving.",
+                thinkers: "Peter Singer, William MacAskill, Toby Ord",
+                criteria: {
+                    ethicalApproach: "consequentialism",
+                    metaethics: "realist",
+                    constraints: "weak",
+                    moralCircle: "wide",
+                    authority: "reason"
+                },
+                priority: 10
+            },
+            {
+                id: "divine_command",
+                name: "Theistic Ethics",
+                image: "images/Theistic Ethics.png",
+                description: "You believe morality is grounded in the divine: God's commands, sacred law, or transcendent purpose. This gives ethics an ultimate foundation beyond human opinion. Some actions are wrong because God forbids them.",
+                thinkers: "Augustine, Thomas Aquinas, C.S. Lewis, Al-Ghazali",
+                criteria: {
+                    authority: "divine",
+                    metaethics: "realist",
+                    constraints: "strong",
+                    humanProblem: "alienation"
+                },
+                priority: 10
+            },
+            {
+                id: "christian_ethics",
+                name: "Christian Ethics",
+                image: "images/Christian Ethics.png",
+                description: "You believe love is the supreme commandment, and grace enables moral transformation. Sin alienates us from God, but redemption is possible. Ethics involves both following divine law and embodying Christ-like virtues.",
+                thinkers: "Augustine, Thomas Aquinas, Dietrich Bonhoeffer",
+                criteria: {
+                    authority: "divine",
+                    metaethics: "realist",
+                    constraints: "strong",
+                    humanProblem: "alienation",
+                    individualCollective: "balanced_or_collective"
+                },
+                priority: 11  // More specific than generic divine command
+            },
+            {
+                id: "buddhist_ethics",
+                name: "Buddhist Ethics",
+                image: "images/Buddhist Ethics.png",
+                description: "You believe suffering arises from craving and attachment. Through mindfulness, compassion, and the Eightfold Path, we can reduce suffering for ourselves and all sentient beings. The fundamental human problem is our clinging to desires and illusions about the self.",
+                thinkers: "The Buddha, Thich Nhat Hanh, the Dalai Lama",
+                criteria: {
+                    humanProblem: "craving",
+                    moralCircle: "wide",
+                    ethicalApproach: "virtue"
+                },
+                priority: 10
+            },
+            {
+                id: "existentialism",
+                name: "Existentialism",
+                image: "images/Existentialism.png",
+                description: "You believe we are 'condemned to be free': there are no objective values handed to us, so we must create our own meaning through authentic choice. Taking responsibility for who we become is both terrifying and liberating.",
+                thinkers: "Jean-Paul Sartre, Simone de Beauvoir, Albert Camus",
+                criteria: {
+                    metaethics: "anti_realist",
+                    humanProblem: "meaninglessness",
+                    individualCollective: "individualist"
+                },
+                priority: 10
+            },
+            {
+                id: "nihilism",
+                name: "Moral Skepticism",
+                image: "images/Moral Skepticism.png",
+                description: "You doubt whether objective moral truths exist. Morality may be human convention, evolutionary adaptation, or social construction. This view encourages intellectual humility about moral certainty while still allowing for practical ethical engagement.",
+                thinkers: "Friedrich Nietzsche, J.L. Mackie, Richard Joyce",
+                criteria: {
+                    metaethics: "anti_realist",
+                    constraints: "weak"
+                },
+                priority: 5  // Fallback if anti-realist but no specific problem
+            },
+            {
+                id: "care_ethics",
+                name: "Care Ethics",
+                image: "images/Care Ethics.png",
+                description: "You believe morality is fundamentally about caring relationships and responding to the needs of particular others. Attentiveness, empathy, and maintaining the bonds that sustain us are central to living well.",
+                thinkers: "Carol Gilligan, Nel Noddings, Virginia Held",
+                criteria: {
+                    ethicalApproach: "virtue",
+                    authority: "sentiment",
+                    individualCollective: "collectivist"
+                },
+                priority: 9
+            },
+            {
+                id: "natural_law",
+                name: "Natural Law Theory",
+                image: "images/Natural Law Theory.png",
+                description: "You believe moral truths are built into the structure of reality and human nature. Through reason, we can discover what leads to genuine human flourishing. This natural order provides objective moral guidance.",
+                thinkers: "Thomas Aquinas, John Finnis, Aristotle",
+                criteria: {
+                    metaethics: "realist",
+                    authority: "nature",
+                    ethicalApproach: "virtue_or_deontology"
+                },
+                priority: 7
+            },
+            {
+                id: "contractualism",
+                name: "Social Contract Ethics",
+                image: "images/Social Contract Ethics.png",
+                description: "You believe morality is about principles that rational people would agree to for mutual benefit. Ethics emerges from what we could justify to each other, providing a basis for cooperation without requiring metaphysical claims.",
+                thinkers: "John Rawls, T.M. Scanlon, Thomas Hobbes",
+                criteria: {
+                    authority: "reason_or_society",
+                    ethicalApproach: "deontology",
+                    metaethics: "realist"
+                },
+                priority: 8
+            },
+            {
+                id: "libertarianism",
+                name: "Libertarian Ethics",
+                image: "images/Libertarian Ethics.png",
+                description: "You believe individual rights and freedoms are paramount. The non-aggression principle prohibits initiating force against others. People should be free to live as they choose, and interference with liberty requires strong justification.",
+                thinkers: "Robert Nozick, John Locke, Murray Rothbard",
+                criteria: {
+                    individualCollective: "individualist",
+                    constraints: "strong",
+                    ethicalApproach: "deontology"
+                },
+                priority: 9
+            },
+            {
+                id: "communitarianism",
+                name: "Communitarianism",
+                image: "images/Communitarianism.png",
+                description: "You believe moral values arise from community, tradition, and shared practices. The common good is central to ethics. We are constituted by our relationships and social roles, and ethics emerges from our concrete, embedded lives.",
+                thinkers: "Alasdair MacIntyre, Michael Sandel, Charles Taylor",
+                criteria: {
+                    individualCollective: "collectivist",
+                    authority: "society_or_nature",
+                    ethicalApproach: "virtue"
+                },
+                priority: 8
+            },
+            {
+                id: "moral_pluralism",
+                name: "Moral Pluralism",
+                image: "images/Moral Pluralism.png",
+                description: "You believe there are multiple irreducible moral values (duty, welfare, virtue, justice) that can genuinely conflict. Ethics requires practical judgment in balancing competing legitimate claims, weighing each situation on its own terms.",
+                thinkers: "Isaiah Berlin, Bernard Williams, W.D. Ross",
+                criteria: {
+                    valueStructure: "pluralist",
+                    constraints: "moderate"
+                },
+                priority: 6
+            },
+            {
+                id: "sentimentalism",
+                name: "Moral Sentimentalism",
+                image: "images/Moral Sentimentalism.png",
+                description: "You believe morality is grounded in human emotions: empathy, care, and moral sense. Our feelings of approval and disapproval track genuine moral distinctions, reflecting deep aspects of human nature.",
+                thinkers: "David Hume, Adam Smith, Michael Slote",
+                criteria: {
+                    authority: "sentiment",
+                    metaethics: "any"  // Can be realist or anti-realist
+                },
+                priority: 7
+            }
+        ];
+        
+        function matchPhilosophyByProfile() {
+            // Get the user's profile dimensions
+            const profile = {
+                ethicalApproach: getEthicalApproach(),
+                metaethics: getMetaethics(),
+                constraints: getConstraintLevel(),
+                authority: getPrimaryAuthority(),
+                moralCircle: getMoralCircleCategory(),
+                valueStructure: getValueStructure(),
+                humanProblem: getPrimaryHumanProblem(),
+                individualCollective: getIndividualCollective()
+            };
+            
+            let matches = [];
+            
+            philosophyProfiles.forEach(phil => {
+                let score = 0;
+                let totalCriteria = 0;
+                let matchDetails = [];
+                
+                for (const [criterion, expected] of Object.entries(phil.criteria)) {
+                    totalCriteria++;
+                    const actual = profile[criterion];
+                    
+                    if (expected === "any") {
+                        score++;
+                        continue;
+                    }
+                    
+                    // Handle "or" conditions (e.g., "virtue_or_deontology")
+                    if (expected.includes("_or_")) {
+                        const options = expected.split("_or_");
+                        if (options.includes(actual)) {
+                            score++;
+                            matchDetails.push(criterion);
+                        }
+                    }
+                    // Handle range conditions (e.g., "moderate_or_strong")
+                    else if (expected === "moderate_or_strong" && (actual === "moderate" || actual === "strong")) {
+                        score++;
+                        matchDetails.push(criterion);
+                    }
+                    else if (expected === "balanced_or_collective" && (actual === "balanced" || actual === "collectivist")) {
+                        score++;
+                        matchDetails.push(criterion);
+                    }
+                    // Exact match
+                    else if (actual === expected) {
+                        score++;
+                        matchDetails.push(criterion);
+                    }
+                }
+                
+                const matchRatio = score / totalCriteria;
+                
+                if (matchRatio >= 0.6) {  // At least 60% criteria match
+                    matches.push({
+                        ...phil,
+                        matchScore: matchRatio,
+                        matchedCriteria: matchDetails,
+                        totalCriteria: totalCriteria,
+                        adjustedScore: matchRatio * (1 + phil.priority * 0.01) // Slight priority boost
+                    });
+                }
+            });
+            
+            // Sort by adjusted score (match ratio + priority)
+            matches.sort((a, b) => b.adjustedScore - a.adjustedScore);
+            
+            // If no good matches, return eclectic
+            if (matches.length === 0) {
+                return [{
+                    name: "Eclectic Thoughtfulness",
+                    description: "Your views don't fit neatly into any single tradition. You draw from multiple sources with nuance and practical wisdom. This isn't a limitation; many thoughtful people resist easy categorization.",
+                    thinkers: "Many great minds have defied simple labels",
+                    matchScore: 0,
+                    matchedCriteria: []
+                }];
+            }
+            
+            return matches;
+        }
+        
+        // Helper functions to categorize profile dimensions
+        function getEthicalApproach() {
+            const c = scores.consequentialism;
+            const d = scores.deontology;
+            const v = scores.virtue;
+            const max = Math.max(c, d, v);
+            
+            if (max === c && c > d * 1.2 && c > v * 1.2) return "consequentialism";
+            if (max === d && d > c * 1.2 && d > v * 1.2) return "deontology";
+            if (max === v && v > c * 1.2 && v > d * 1.2) return "virtue";
+            return "mixed";
+        }
+        
+        function getMetaethics() {
+            const diff = scores.realism - scores.anti_realism;
+            if (diff > 0.3) return "realist";
+            if (diff < -0.3) return "anti_realist";
+            return "neutral";
+        }
+        
+        function getConstraintLevel() {
+            const c = scores.constraints;
+            if (c >= 0.79) return "strong";
+            if (c >= 0.24) return "moderate";  // Updated threshold
+            return "weak";
+        }
+        
+        function getPrimaryAuthority() {
+            const authorities = {
+                reason: scores.authority_reason,
+                nature: scores.authority_nature,
+                sentiment: scores.authority_sentiment,
+                society: scores.authority_society,
+                divine: scores.authority_divine
+            };
+            
+            let maxKey = "reason";
+            let maxVal = -Infinity;
+            for (const [key, val] of Object.entries(authorities)) {
+                if (val > maxVal) {
+                    maxVal = val;
+                    maxKey = key;
+                }
+            }
+            
+            // Need significant authority score to claim it
+            if (maxVal < 0.2) return "none";
+            return maxKey;
+        }
+        
+        function getMoralCircleCategory() {
+            const mc = scores.moral_circle;
+            if (mc >= 0.3) return "wide";
+            if (mc <= -0.1) return "narrow";
+            return "moderate";
+        }
+        
+        function getValueStructure() {
+            const m = scores.monism;
+            const p = scores.pluralism;
+            if (m > p + 0.3) return "monist";
+            if (p > m + 0.3) return "pluralist";
+            return "mixed";
+        }
+        
+        function getPrimaryHumanProblem() {
+            const problems = {
+                ignorance: scores.human_problem_ignorance,
+                craving: scores.human_problem_craving,
+                injustice: scores.human_problem_injustice,
+                alienation: scores.human_problem_alienation,
+                meaninglessness: scores.human_problem_meaninglessness
+            };
+            
+            let maxKey = null;
+            let maxVal = 0.15;  // Minimum threshold
+            for (const [key, val] of Object.entries(problems)) {
+                if (val > maxVal) {
+                    maxVal = val;
+                    maxKey = key;
+                }
+            }
+            
+            return maxKey || "none";
+        }
+        
+        function getIndividualCollective() {
+            const ind = scores.individualism;
+            const coll = scores.collectivism;
+            if (ind > coll + 0.2) return "individualist";
+            if (coll > ind + 0.2) return "collectivist";
+            return "balanced";
+        }
+        
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+        
+        let currentIndex = 0;
+        let answers = {};
+        let shuffledScenarios = [];
+        
+        let scores = {
+            consequentialism: 0,
+            deontology: 0,
+            virtue: 0,
+            realism: 0,
+            anti_realism: 0,
+            authority_reason: 0,
+            authority_nature: 0,
+            authority_sentiment: 0,
+            authority_society: 0,
+            authority_divine: 0,
+            moral_circle: 0,
+            pluralism: 0,
+            monism: 0,
+            constraints: 0,
+            individualism: 0,
+            collectivism: 0,
+            human_nature_optimistic: 0,
+            time_horizon: 0,
+            human_problem_ignorance: 0,
+            human_problem_craving: 0,
+            human_problem_injustice: 0,
+            human_problem_alienation: 0,
+            human_problem_meaninglessness: 0,
+            // Religious resonance scores
+            rel_christianity: 0,
+            rel_judaism: 0,
+            rel_islam: 0,
+            rel_buddhism: 0,
+            rel_hinduism: 0,
+            rel_secular: 0
+        };
+        
+        // ============================================
+        // CORE FUNCTIONS
+        // ============================================
+        
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+        
+        function startTest() {
+            const deep = scenarios.filter(s => s.type === "deep");
+            const medium = scenarios.filter(s => s.type === "medium");
+            const quick = scenarios.filter(s => s.type === "quick");
+            
+            shuffledScenarios = [];
+            const shuffledDeep = shuffleArray(deep);
+            const shuffledMedium = shuffleArray(medium);
+            const shuffledQuick = shuffleArray(quick);
+            
+            let d = 0, m = 0, q = 0;
+            while (d < shuffledDeep.length || m < shuffledMedium.length || q < shuffledQuick.length) {
+                if (d < shuffledDeep.length) shuffledScenarios.push(shuffledDeep[d++]);
+                if (q < shuffledQuick.length) shuffledScenarios.push(shuffledQuick[q++]);
+                if (m < shuffledMedium.length) shuffledScenarios.push(shuffledMedium[m++]);
+                if (q < shuffledQuick.length) shuffledScenarios.push(shuffledQuick[q++]);
+            }
+            
+            currentIndex = 0;
+            answers = {};
+            resetScores();
+            
+            showScreen('question-screen');
+            document.getElementById('progress-container').style.display = 'block';
+            document.getElementById('progress-text').style.display = 'block';
+            
+            renderQuestion();
+        }
+        
+        function resetScores() {
+            for (let key in scores) {
+                scores[key] = 0;
+            }
+        }
+        
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+        
+        function renderQuestion() {
+            const scenario = shuffledScenarios[currentIndex];
+            
+            const content = document.getElementById('question-content');
+            const isQuick = scenario.type === "quick";
+            
+            content.innerHTML = '';
+            content.className = isQuick ? 'quick-question fade-in' : 'fade-in';
+            
+            const scenarioDiv = document.createElement('div');
+            scenarioDiv.className = 'scenario-container';
+            
+            const label = document.createElement('div');
+            label.className = 'scenario-label';
+            label.textContent = scenario.label;
+            
+            const text = document.createElement('p');
+            text.className = 'scenario-text';
+            text.textContent = scenario.text;
+            
+            scenarioDiv.appendChild(label);
+            scenarioDiv.appendChild(text);
+            content.appendChild(scenarioDiv);
+            
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options-container';
+            
+            scenario.options.forEach((option, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option.text;
+                
+                if (answers[scenario.id] === idx) {
+                    btn.classList.add('selected');
+                }
+                
+                btn.onclick = () => selectOption(scenario.id, idx, option.effects);
+                optionsDiv.appendChild(btn);
+            });
+            
+            content.appendChild(optionsDiv);
+            
+            updateProgress();
+            updateNavButtons();
+        }
+        
+        function selectOption(scenarioId, optionIndex, effects) {
+            if (answers[scenarioId] !== undefined) {
+                const scenario = shuffledScenarios.find(s => s.id === scenarioId);
+                const prevEffects = scenario.options[answers[scenarioId]].effects;
+                applyEffects(prevEffects, -1);
+            }
+            
+            answers[scenarioId] = optionIndex;
+            applyEffects(effects, 1);
+            
+            document.querySelectorAll('.option-btn').forEach((btn, idx) => {
+                btn.classList.toggle('selected', idx === optionIndex);
+            });
+            
+            document.getElementById('next-btn').disabled = false;
+        }
+        
+        function applyEffects(effects, multiplier = 1) {
+            for (let key in effects) {
+                if (scores.hasOwnProperty(key)) {
+                    scores[key] += effects[key] * multiplier;
+                }
+            }
+        }
+        
+        function nextQuestion() {
+            currentIndex++;
+            
+            if (currentIndex >= shuffledScenarios.length) {
+                showResults();
+            } else {
+                renderQuestion();
+                document.getElementById('next-btn').disabled = true;
+            }
+        }
+        
+        function previousQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+        
+        function updateProgress() {
+            const total = shuffledScenarios.length;
+            const progress = ((currentIndex + 1) / total) * 100;
+            
+            document.getElementById('progress-bar').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = `Question ${currentIndex + 1} of ${total}`;
+        }
+        
+        function updateNavButtons() {
+            document.getElementById('back-btn').style.visibility = currentIndex > 0 ? 'visible' : 'hidden';
+            
+            const scenario = shuffledScenarios[currentIndex];
+            document.getElementById('next-btn').disabled = answers[scenario.id] === undefined;
+            
+            if (currentIndex === shuffledScenarios.length - 1) {
+                document.getElementById('next-btn').textContent = 'See Results';
+            } else {
+                document.getElementById('next-btn').textContent = 'Continue';
+            }
+        }
+        
+        // ============================================
+        // RESULTS CALCULATION & DISPLAY
+        // ============================================
+        
+        function normalizeScore(score, min = -1, max = 1) {
+            return Math.max(min, Math.min(max, score));
+        }
+        
+        function calculateTriadPosition() {
+            const c = Math.max(0, scores.consequentialism);
+            const d = Math.max(0, scores.deontology);
+            const v = Math.max(0, scores.virtue);
+            const total = c + d + v;
+            
+            if (total === 0) {
+                return { x: 175, y: 160 };
+            }
+            
+            const cNorm = c / total;
+            const dNorm = d / total;
+            const vNorm = v / total;
+            
+            const vertices = {
+                c: { x: 175, y: 50 },
+                d: { x: 55, y: 260 },
+                v: { x: 295, y: 260 }
+            };
+            
+            const x = cNorm * vertices.c.x + dNorm * vertices.d.x + vNorm * vertices.v.x;
+            const y = cNorm * vertices.c.y + dNorm * vertices.d.y + vNorm * vertices.v.y;
+            
+            return { x, y };
+        }
+        
+        function findBestPhilosophyMatch() {
+            let bestMatch = null;
+            let bestScore = -Infinity;
+            
+            philosophies.forEach(phil => {
+                let matchScore = 0;
+                let matchCount = 0;
+                
+                for (let key in phil.matches) {
+                    if (scores.hasOwnProperty(key)) {
+                        const normalizedScore = normalizeScore(scores[key]);
+                        matchScore += normalizedScore * phil.matches[key];
+                        matchCount++;
+                    }
+                }
+                
+                if (matchCount > 0) {
+                    matchScore /= matchCount;
+                    if (matchScore > bestScore) {
+                        bestScore = matchScore;
+                        bestMatch = phil;
+                    }
+                }
+            });
+            
+            if (bestScore < 0.12) {
+                return {
+                    name: "Eclectic Thoughtfulness",
+                    description: "You don't fit neatly into any single tradition. Your views draw from multiple sources, balancing different considerations with practical wisdom.",
+                    thinkers: "Many great minds have resisted easy categorization"
+                };
+            }
+            
+            return bestMatch;
+        }
+        
+        function findAllPhilosophyMatches() {
+            const results = [];
+            
+            philosophies.forEach(phil => {
+                let matchScore = 0;
+                let matchCount = 0;
+                
+                for (let key in phil.matches) {
+                    if (scores.hasOwnProperty(key)) {
+                        const normalizedScore = normalizeScore(scores[key]);
+                        matchScore += normalizedScore * phil.matches[key];
+                        matchCount++;
+                    }
+                }
+                
+                if (matchCount > 0) {
+                    matchScore /= matchCount;
+                    results.push({ ...phil, score: matchScore });
+                }
+            });
+            
+            results.sort((a, b) => b.score - a.score);
+            return results;
+        }
+        
+        function getAuthorityRanking() {
+            const authorities = [
+                { key: 'authority_reason', label: 'Reason' },
+                { key: 'authority_nature', label: 'Nature' },
+                { key: 'authority_sentiment', label: 'Sentiment' },
+                { key: 'authority_society', label: 'Society' },
+                { key: 'authority_divine', label: 'Transcendent' }
+            ];
+            
+            return authorities
+                .map(a => ({ ...a, score: scores[a.key] }))
+                .sort((a, b) => b.score - a.score);
+        }
+        
+        function getHumanProblemResult() {
+            const problems = [
+                { key: 'human_problem_ignorance', label: 'Ignorance' },
+                { key: 'human_problem_craving', label: 'Attachment' },
+                { key: 'human_problem_injustice', label: 'Injustice' },
+                { key: 'human_problem_alienation', label: 'Alienation' },
+                { key: 'human_problem_meaninglessness', label: 'Meaninglessness' }
+            ];
+            
+            return problems
+                .map(p => ({ ...p, score: scores[p.key] }))
+                .sort((a, b) => b.score - a.score);
+        }
+        
+        function getMoralCircleLevel() {
+            const score = normalizeScore(scores.moral_circle);
+            if (score >= 0.5) return { level: 5, label: "All Sentient Beings" };
+            if (score >= 0.25) return { level: 4, label: "All Humanity" };
+            if (score >= 0) return { level: 3, label: "Community" };
+            if (score >= -0.2) return { level: 2, label: "Family" };
+            return { level: 1, label: "Self" };
+        }
+        
+        function showResults() {
+            showScreen('results-screen');
+            document.getElementById('progress-container').style.display = 'none';
+            document.getElementById('progress-text').style.display = 'none';
+            
+            const content = document.getElementById('results-content');
+            content.innerHTML = '';
+            
+            // Intro explanation
+            const introDiv = document.createElement('div');
+            introDiv.className = 'results-intro fade-in';
+            introDiv.innerHTML = `
+                <p style="color: var(--text-secondary); text-align: center; font-size: 1.05rem; line-height: 1.7; margin-bottom: 1.5rem;">
+                    Your philosophical worldview isn't a single label; it's a unique combination of positions across different questions. Here's your multi-dimensional profile:
+                </p>
+            `;
+            content.appendChild(introDiv);
+            
+            // 1. PHILOSOPHICAL TRADITION MATCH (Based on profile combination)
+            const profileMatches = matchPhilosophyByProfile();
+            const bestMatch = profileMatches[0];
+            
+            const matchDiv = document.createElement('div');
+            matchDiv.className = 'philosophy-match fade-in';
+            matchDiv.innerHTML = `
+                <h4 style="margin-bottom: 1rem;">1. You Align With</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem; text-align: center;">
+                    Based on the combination of your views across all dimensions:
+                </p>
+                <div class="philosophy-name" style="font-size: 1.4rem;">${bestMatch.name}</div>
+                ${bestMatch.image ? `<div style="overflow: hidden; width: 250px; height: 200px; margin: -2rem auto -1.5rem auto;"><img src="${bestMatch.image}" alt="${bestMatch.name}" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1000px 0 var(--accent-gold)); transform: translateY(-1000px);"></div>` : ''}
+                <p class="philosophy-description" style="font-size: 0.95rem;">${bestMatch.description}</p>
+                ${bestMatch.thinkers ? `<p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem;">Key thinkers: ${bestMatch.thinkers}</p>` : ''}
+            `;
+            
+            // Add secondary matches if available
+            if (profileMatches.length > 1) {
+                const secondaryDiv = document.createElement('div');
+                secondaryDiv.style.cssText = 'margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--bg-tertiary);';
+                secondaryDiv.innerHTML = `
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">Also resonates with:</p>
+                    <p style="font-size: 0.95rem; color: var(--text-secondary);">
+                        ${profileMatches.slice(1, 4).map(m => m.name).join(', ')}
+                    </p>
+                `;
+                matchDiv.appendChild(secondaryDiv);
+            }
+            
+            content.appendChild(matchDiv);
+            
+            // 2. ETHICAL APPROACH (The Big Three)
+            const triadSection = document.createElement('div');
+            triadSection.className = 'axis-section fade-in';
+            triadSection.innerHTML = `<h4>2. Your Ethical Approach</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem; text-align: center;">
+                    What makes an action right or wrong?
+                </p>`;
+            
+            const triadContainer = document.createElement('div');
+            triadContainer.className = 'triad-container';
+            
+            const position = calculateTriadPosition();
+            
+            triadContainer.innerHTML = `
+                <svg class="triad-svg" viewBox="0 0 350 320">
+                    <polygon class="triad-triangle" points="175,50 55,260 295,260"/>
+                    <text class="triad-label" x="175" y="30">Consequentialism</text>
+                    <text class="triad-label" x="55" y="285">Deontology</text>
+                    <text class="triad-label" x="295" y="285">Virtue Ethics</text>
+                    <circle class="triad-point" cx="${position.x}" cy="${position.y}" r="10"/>
+                </svg>
+            `;
+            
+            triadSection.appendChild(triadContainer);
+            content.appendChild(triadSection);
+            
+            // 3. METAETHICS & CONSTRAINTS
+            const axesContainer = document.createElement('div');
+            axesContainer.className = 'axes-container';
+            
+            const realismScore = normalizeScore(scores.realism - scores.anti_realism);
+            axesContainer.innerHTML += `<h4 style="grid-column: 1 / -1; margin-bottom: 0.5rem;">3. Your Metaethics</h4>`;
+            axesContainer.innerHTML += createAxisHTML(
+                "Do objective moral facts exist?",
+                "Anti-Realism (morality is constructed)",
+                "Moral Realism (moral facts exist)",
+                realismScore
+            );
+            
+            const constraintScore = normalizeScore(scores.constraints);
+            axesContainer.innerHTML += `<h4 style="grid-column: 1 / -1; margin-top: 1.5rem; margin-bottom: 0.5rem;">4. Moral Constraints</h4>`;
+            axesContainer.innerHTML += createAxisHTML(
+                "Are some actions absolutely forbidden?",
+                "Context-Dependent (ends can justify means)",
+                "Absolutist (some acts always wrong)",
+                constraintScore
+            );
+            
+            content.appendChild(axesContainer);
+            
+            // 5. AUTHORITY SOURCES
+            const authoritySection = document.createElement('div');
+            authoritySection.className = 'axis-section fade-in';
+            authoritySection.innerHTML = `<h4>5. Your Sources of Moral Authority</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem; text-align: center;">
+                    Where does moral knowledge come from? (You can draw from multiple sources)
+                </p>`;
+            
+            const authorityRanking = getAuthorityRanking();
+            const maxAuthority = Math.max(...authorityRanking.map(a => a.score), 0.1);
+            
+            const multiBarContainer = document.createElement('div');
+            multiBarContainer.className = 'multi-bar-container';
+            
+            authorityRanking.forEach(auth => {
+                const percentage = Math.max(0, (auth.score / maxAuthority) * 100);
+                multiBarContainer.innerHTML += `
+                    <div class="multi-bar-item">
+                        <span class="multi-bar-label">${auth.label}</span>
+                        <div class="multi-bar-track">
+                            <div class="multi-bar-fill ${auth.key.replace('authority_', '')}" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            authoritySection.appendChild(multiBarContainer);
+            content.appendChild(authoritySection);
+            
+            // 6. MORAL CIRCLE
+            const circleSection = document.createElement('div');
+            circleSection.className = 'axis-section fade-in';
+            const circleResult = getMoralCircleLevel();
+            circleSection.innerHTML = `
+                <h4>6. Your Moral Circle</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem; text-align: center;">
+                    Who deserves moral consideration?
+                </p>
+                <div class="circle-viz">
+                    <div class="circle-rings">
+                        <div class="circle-ring r5 ${circleResult.level >= 5 ? 'active' : ''}">
+                            <span class="ring-label">All Beings</span>
+                        </div>
+                        <div class="circle-ring r4 ${circleResult.level >= 4 ? 'active' : ''}">
+                            <span class="ring-label">Humanity</span>
+                        </div>
+                        <div class="circle-ring r3 ${circleResult.level >= 3 ? 'active' : ''}">
+                            <span class="ring-label">Community</span>
+                        </div>
+                        <div class="circle-ring r2 ${circleResult.level >= 2 ? 'active' : ''}">
+                            <span class="ring-label">Family</span>
+                        </div>
+                        <div class="circle-ring r1 active">
+                            <span class="ring-label" style="font-size: 0.55rem;">Self</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            content.appendChild(circleSection);
+            
+            // 7. INDIVIDUAL VS COLLECTIVE & VALUE STRUCTURE
+            const moreAxes = document.createElement('div');
+            moreAxes.className = 'axes-container';
+            
+            const indCollScore = normalizeScore(scores.individualism - scores.collectivism);
+            moreAxes.innerHTML += `<h4 style="grid-column: 1 / -1; margin-bottom: 0.5rem;">7. Individual vs Community</h4>`;
+            moreAxes.innerHTML += createAxisHTML(
+                "What's more important?",
+                "Common Good (collectivism)",
+                "Individual Rights (individualism)",
+                indCollScore
+            );
+            
+            const plurMonScore = normalizeScore(scores.monism - scores.pluralism);
+            moreAxes.innerHTML += `<h4 style="grid-column: 1 / -1; margin-top: 1.5rem; margin-bottom: 0.5rem;">8. Value Structure</h4>`;
+            moreAxes.innerHTML += createAxisHTML(
+                "Is there one ultimate good, or many irreducible values?",
+                "Pluralism (many goods, tragic conflicts)",
+                "Monism (one ultimate good)",
+                plurMonScore
+            );
+            
+            content.appendChild(moreAxes);
+            
+            // 9. HUMAN PROBLEM
+            const humanProblems = getHumanProblemResult();
+            const topProblem = humanProblems[0];
+            
+            if (topProblem.score > 0.05) {
+                const problemSection = document.createElement('div');
+                problemSection.className = 'axis-section fade-in';
+                problemSection.innerHTML = `
+                    <h4>9. The Fundamental Human Problem</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem; text-align: center;">
+                        What you see as the core challenge of the human condition:
+                    </p>
+                `;
+                
+                const problemBar = document.createElement('div');
+                problemBar.className = 'multi-bar-container';
+                
+                const maxProblem = Math.max(...humanProblems.map(p => p.score), 0.1);
+                humanProblems.forEach(prob => {
+                    const percentage = Math.max(0, (prob.score / maxProblem) * 100);
+                    problemBar.innerHTML += `
+                        <div class="multi-bar-item">
+                            <span class="multi-bar-label">${prob.label}</span>
+                            <div class="multi-bar-track">
+                                <div class="multi-bar-fill reason" style="width: ${percentage}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                problemSection.appendChild(problemBar);
+                content.appendChild(problemSection);
+            }
+            
+            // 10. RELIGIOUS/TRADITION RESONANCE
+            const religionScores = getReligiousResonance();
+            const topReligion = religionScores[0];
+            
+            if (topReligion.score > 0.1) {
+                const religionSection = document.createElement('div');
+                religionSection.className = 'axis-section fade-in';
+                religionSection.innerHTML = `
+                    <h4>10. Traditional/Religious Resonance</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem; text-align: center;">
+                        Which wisdom traditions your ethical patterns most resemble:
+                    </p>
+                `;
+                
+                const religionBar = document.createElement('div');
+                religionBar.className = 'multi-bar-container';
+                
+                const maxReligion = Math.max(...religionScores.map(r => r.score), 0.1);
+                religionScores.forEach(rel => {
+                    const percentage = Math.max(0, (rel.score / maxReligion) * 100);
+                    religionBar.innerHTML += `
+                        <div class="multi-bar-item">
+                            <span class="multi-bar-label">${rel.label}</span>
+                            <div class="multi-bar-track">
+                                <div class="multi-bar-fill ${rel.key.replace('rel_', '')}" style="width: ${percentage}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                religionSection.appendChild(religionBar);
+                
+                // Add description for top match
+                const desc = getReligiousDescription(topReligion.key);
+                if (desc) {
+                    const descP = document.createElement('p');
+                    descP.style.cssText = 'font-size: 0.9rem; color: var(--text-secondary); margin-top: 1.25rem; font-style: italic; text-align: center; line-height: 1.6;';
+                    descP.textContent = desc;
+                    religionSection.appendChild(descP);
+                }
+                
+                content.appendChild(religionSection);
+            }
+            
+            // Philosophy match is now at section 1, so no need for duplicate section here
+        }
+        
+        function getReligiousResonance() {
+            const religions = [
+                { key: 'rel_christianity', label: 'Christianity' },
+                { key: 'rel_judaism', label: 'Judaism' },
+                { key: 'rel_islam', label: 'Islam' },
+                { key: 'rel_buddhism', label: 'Buddhism' },
+                { key: 'rel_hinduism', label: 'Hinduism' },
+                { key: 'rel_secular', label: 'Secular Humanism' }
+            ];
+            
+            return religions
+                .map(r => ({ ...r, score: scores[r.key] }))
+                .sort((a, b) => b.score - a.score);
+        }
+        
+        function getReligiousDescription(key) {
+            const descriptions = {
+                'rel_christianity': 'Your ethical instincts resonate with Christian themes: grace, forgiveness, love as the highest commandment, and the possibility of redemption and transformation.',
+                'rel_judaism': 'Your ethical instincts resonate with Jewish themes: covenant, law as a path to holiness, communal responsibility, ongoing interpretation, and tikkun olam (repair of the world).',
+                'rel_islam': 'Your ethical instincts resonate with Islamic themes: submission to divine will, justice balanced with mercy, intention (niyyah) in action, and strong community bonds.',
+                'rel_buddhism': 'Your ethical instincts resonate with Buddhist themes: suffering arising from attachment, compassion for all beings, mindfulness, and the possibility of awakening through practice.',
+                'rel_hinduism': 'Your ethical instincts resonate with Hindu themes: dharma (cosmic duty), karma, multiple valid paths, the interconnection of all being, and liberation (moksha).',
+                'rel_secular': 'Your ethical instincts align with secular humanism: reason as the basis of ethics, human flourishing in this life, natural rather than supernatural foundations, and moral progress through inquiry.'
+            };
+            return descriptions[key];
+        }
+        
+        function createAxisHTML(title, leftLabel, rightLabel, score) {
+            const percentage = ((score + 1) / 2) * 100;
+            
+            return `
+                <div class="axis-item">
+                    <div class="axis-header">
+                        <span class="axis-name">${title}</span>
+                    </div>
+                    <div class="axis-labels">
+                        <span>${leftLabel}</span>
+                        <span>${rightLabel}</span>
+                    </div>
+                    <div class="axis-bar-container">
+                        <div class="axis-marker" style="left: ${percentage}%"></div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function restartTest() {
+            showScreen('welcome-screen');
+            document.getElementById('progress-container').style.display = 'none';
+            document.getElementById('progress-text').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

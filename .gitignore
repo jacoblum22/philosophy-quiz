@@ -1,0 +1,20 @@
+# Python virtual environment
+.venv/
+__pycache__/
+
+# Development/testing files
+*.py
+answer_keys/
+OPTIMIZATION_PLAN.html
+debug_constraints.py
+quiz_optimizer.py
+quiz_tester.py
+print_questions.py
+remove_questions.py
+fix_html.py
+
+# VS Code settings
+.vscode/
+
+# Markdown lint
+.markdownlint.json
