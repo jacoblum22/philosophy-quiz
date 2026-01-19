@@ -1643,7 +1643,13 @@
             
             let d = 0, m = 0, q = 0;
             while (d < shuffledDeep.length || m < shuffledMedium.length || q < shuffledQuick.length) {
-                if (d < shuffledDeep.length) shuffledScenarios.push(shuffledDeep[d++]);
+                if (d < shuffledDeep.length) {
+                    shuffledScenarios.push(shuffledDeep[d++]);
+                    // Keep adding any paired/following questions together
+                    while (d < shuffledDeep.length && shuffledDeep[d].followsQuestion) {
+                        shuffledScenarios.push(shuffledDeep[d++]);
+                    }
+                }
                 if (q < shuffledQuick.length) shuffledScenarios.push(shuffledQuick[q++]);
                 if (m < shuffledMedium.length) shuffledScenarios.push(shuffledMedium[m++]);
                 if (q < shuffledQuick.length) shuffledScenarios.push(shuffledQuick[q++]);
