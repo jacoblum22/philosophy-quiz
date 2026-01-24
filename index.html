@@ -1988,7 +1988,6 @@
                 <p>Take your time. Your results will show where you fall on 9 fundamental philosophical dimensions.</p>
             </div>
             <button class="btn btn-primary" onclick="startTest()">Begin the Journey</button>
-            <button class="btn preview-btn" onclick="openPreviewModal()">[DEV] Preview Animations</button>
         </div>
         
         <!-- Question Screen -->
@@ -4474,9 +4473,8 @@
         }
         
         function startWrappedAutoAdvance() {
-            // DISABLED FOR TESTING - Auto-advance after 8 seconds (longer than before)
-            // wrappedAutoAdvanceTimer = setTimeout(goToNextWrappedSlide, 8000);
-            return; // Disabled
+            // Auto-advance after 8 seconds
+            wrappedAutoAdvanceTimer = setTimeout(goToNextWrappedSlide, 8000);
         }
         
         function showResults() {
