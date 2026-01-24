@@ -1533,6 +1533,7 @@
         /* Reveal: wild swing controlled by JavaScript */
         .authority-compass .auth-point.reveal {
             /* JavaScript will handle the animation */
+            animation: none !important;
         }
         
         /* ==========================================
@@ -2904,8 +2905,11 @@
             // Teaser: needle spins slowly
             // Reveal: needle swings wildly, icons light up when pointed at, settles on target
             
-            const mode = position === 'teaser' ? 'teaser' : 'reveal';
-            const finalPosition = position !== 'teaser' ? position : '';
+            // Handle undefined position - treat as teaser if no valid position
+            const validPositions = ['divine', 'reason', 'tradition', 'sentiment', 'nature'];
+            const isValidPosition = validPositions.includes(position);
+            const mode = (position === 'teaser' || !isValidPosition) ? 'teaser' : 'reveal';
+            const finalPosition = isValidPosition ? position : '';
             
             return `
                 <div class="authority-compass" data-mode="${mode}" data-final-position="${finalPosition}">
@@ -4164,6 +4168,9 @@
         function animateAuthoritySwing(container, needle, icons, finalPosition) {
             const targetAngle = authorityAngles[finalPosition] || 0;
             const positionKeys = Object.keys(authorityAngles);
+            
+            // Initialize the needle transform explicitly for mobile compatibility
+            needle.style.transform = 'rotate(0deg)';
             
             // Animation parameters - FAST wild spinning phase
             let currentAngle = 0;
