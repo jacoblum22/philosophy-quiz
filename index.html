@@ -3725,7 +3725,8 @@
                 const holdDuration = Date.now() - wrappedHoldStartTime;
                 resumeWrappedAutoAdvance();
                 
-                if (holdDuration < WRAPPED_HOLD_THRESHOLD && e.changedTouches.length > 0) {
+                // Navigate regardless of hold duration, unless it was a very long hold (for pausing)
+                if (holdDuration < 500 && e.changedTouches.length > 0) {
                     const rect = wrappedScreen.getBoundingClientRect();
                     const touchX = e.changedTouches[0].clientX - rect.left;
                     const halfWidth = rect.width / 2;
@@ -4402,8 +4403,10 @@
             slides[wrappedCurrentSlide].classList.add('active');
             segments[wrappedCurrentSlide].classList.add('active');
             
-            // Check for and start normative animation
-            checkAndStartNormativeAnimation();
+            // Check for and start normative animation (with small delay for DOM to update)
+            setTimeout(() => {
+                checkAndStartNormativeAnimation();
+            }, 50);
             
             // Restart auto-advance
             if (!wrappedIsPaused) {
@@ -4448,8 +4451,10 @@
             segments[wrappedCurrentSlide].classList.add('active');
             segments[wrappedCurrentSlide].classList.remove('completed');
             
-            // Check for and start normative animation
-            checkAndStartNormativeAnimation();
+            // Check for and start normative animation (with small delay for DOM to update)
+            setTimeout(() => {
+                checkAndStartNormativeAnimation();
+            }, 50);
             
             // Restart auto-advance
             if (!wrappedIsPaused) {
