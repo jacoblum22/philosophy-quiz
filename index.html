@@ -1483,6 +1483,17 @@
             margin-bottom: -100px;
         }
         
+        /* Mobile: reduce negative margin to give more space between compass and text */
+        @media (max-width: 600px) {
+            .authority-compass {
+                margin-bottom: -40px;
+            }
+            
+            .teaser-slide .authority-compass {
+                margin-bottom: -50px;
+            }
+        }
+        
         .authority-compass img {
             position: absolute;
             top: 0;
