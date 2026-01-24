@@ -1,0 +1,106 @@
+{
+  "axiom": "free_will",
+  "description": "Are we truly free to choose, and thus responsible for our actions?",
+  "positions": {
+    "libertarian": {
+      "name": "Libertarian Free Will",
+      "description": "We have genuine free will that is incompatible with determinism; our choices are not fully caused by prior events; we are the ultimate source of our actions",
+      "philosophers": ["Robert Kane", "Roderick Chisholm", "Timothy O'Connor", "Peter van Inwagen"],
+      "examples": ["Agent causation", "We could have done otherwise in the exact same circumstances", "The buck stops with us"]
+    },
+    "compatibilist": {
+      "name": "Compatibilism",
+      "description": "Free will is compatible with determinism; freedom means acting according to our own desires without external coercion, regardless of whether those desires were determined",
+      "philosophers": ["Hume", "Harry Frankfurt", "Daniel Dennett", "Susan Wolf"],
+      "examples": ["Free will = doing what you want", "Determined choices can still be 'yours'", "Moral responsibility doesn't require ultimate origination"]
+    },
+    "hard_determinist": {
+      "name": "Hard Determinism / Free Will Skepticism",
+      "description": "Determinism is true and incompatible with free will; since our choices are products of prior causes we didn't control, we lack ultimate moral responsibility",
+      "philosophers": ["Spinoza", "Derk Pereboom", "Sam Harris", "Galen Strawson"],
+      "examples": ["We're biological machines", "Luck all the way down", "No one truly deserves blame or credit"]
+    }
+  },
+  "questions": [
+    {
+      "id": "fw_libertarian_compatibilist",
+      "type": "scenario",
+      "text": "A man donates a kidney to a stranger. He deliberated carefully, weighed the risks, and decided his values called him to help. When asked if he could have chosen not to donate, what would make his generosity most praiseworthy?",
+      "discriminates": ["libertarian", "compatibilist"],
+      "options": [
+        {
+          "text": "That he genuinely could have kept his kidney - that nothing in his past made this choice inevitable; he was the ultimate author of this act",
+          "effects": { "libertarian": 2, "compatibilist": -1 }
+        },
+        {
+          "text": "That the choice came from who he really is - from his deepest values and character; whether he 'could have' done otherwise doesn't matter",
+          "effects": { "compatibilist": 2, "libertarian": -1 }
+        },
+        {
+          "text": "His act is admirable but 'praiseworthiness' doesn't really apply - he's fortunate to be the kind of person who does such things, not praiseworthy for it",
+          "effects": { "hard_determinist": 2 }
+        }
+      ],
+      "tags": ["desert", "praise", "generosity", "character"],
+      "source": "Frankfurt cases and debates about moral responsibility",
+      "notes": "Tests whether 'could have done otherwise' is required for moral praise (libertarian) or whether acting from one's own values suffices (compatibilist)."
+    },
+    {
+      "id": "fw_libertarian_harddeterminist",
+      "type": "scenario",
+      "text": "Identical twins separated at birth: one raised in a stable home becomes a surgeon who saves lives. The other, raised amid violence and neglect, commits murder. Both had the same genetic starting point. How should we think about the murderer?",
+      "discriminates": ["libertarian", "hard_determinist"],
+      "options": [
+        {
+          "text": "His circumstances explain but don't excuse - at some point he faced a genuine choice and chose wrongly; many in worse situations chose better",
+          "effects": { "libertarian": 2, "hard_determinist": -1 }
+        },
+        {
+          "text": "He's a tragic outcome of terrible inputs - if we'd swapped the twins at birth, we'd have swapped their fates; blame belongs to circumstance, not him",
+          "effects": { "hard_determinist": 2, "libertarian": -1 }
+        },
+        {
+          "text": "He's responsible because he acted from his own desires without coercion - those desires have a history, but they're still his",
+          "effects": { "compatibilist": 2 }
+        }
+      ],
+      "tags": ["twins", "circumstance", "nature_nurture", "responsibility"],
+      "source": "The luck argument and debates about moral luck",
+      "notes": "Tests whether genuine choice transcends circumstances (libertarian) or whether we're products of factors we didn't choose (hard determinist)."
+    },
+    {
+      "id": "fw_compatibilist_harddeterminist",
+      "type": "scenario",
+      "text": "A woman embezzles from a charity. She wasn't threatened or coerced - she wanted the money and carefully planned the theft. The choice was 'hers' in the sense of expressing her own desires and values. Is she morally responsible for what she did?",
+      "discriminates": ["compatibilist", "hard_determinist"],
+      "options": [
+        {
+          "text": "Yes - she acted freely because she acted from her own desires without external force; that's what 'responsible' means in any sense that matters",
+          "effects": { "compatibilist": 2, "hard_determinist": -1 }
+        },
+        {
+          "text": "Not ultimately - she didn't choose to be someone who values money over integrity; trace back far enough and you reach factors she didn't control",
+          "effects": { "hard_determinist": 2, "compatibilist": -1 }
+        },
+        {
+          "text": "Yes - but only because she had genuine power to resist her desires; if her theft was truly inevitable given her character, blame would be misplaced",
+          "effects": { "libertarian": 2 }
+        }
+      ],
+      "tags": ["embezzlement", "desire", "responsibility", "character"],
+      "source": "The debate between compatibilists and hard determinists on sufficient conditions for responsibility",
+      "notes": "Tests whether 'acting from one's own desires' is sufficient for responsibility (compatibilist) or whether the unchosen origins of those desires undermine it (hard determinist)."
+    }
+  ],
+  "design_notes": {
+    "pairs_distinguished": {
+      "libertarian_compatibilist": "fw_libertarian_compatibilist - Kidney donor: what makes generosity praiseworthy?",
+      "libertarian_hard_determinist": "fw_libertarian_harddeterminist - Identical twins with different fates",
+      "compatibilist_hard_determinist": "fw_compatibilist_harddeterminist - Embezzler who acted from her own desires"
+    },
+    "coverage": "Each question has 3 options, one clearly aligned with each of the 3 positions",
+    "total_questions": 3,
+    "design_philosophy": "Scenarios are framed neutrally without assuming determinism is true or false. The questions focus on what would matter for responsibility, letting respondents reveal their metaphysical commitments through what they think is relevant."
+  }
+}
+

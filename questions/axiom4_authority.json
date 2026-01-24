@@ -1,0 +1,365 @@
+{
+  "axiom": "authority",
+  "description": "What is the ultimate source or ground of moral knowledge and obligation?",
+  "positions": {
+    "divine": {
+      "name": "Divine Command / Revelation",
+      "description": "Morality comes from God's commands or revealed will",
+      "philosophers": ["Aquinas", "Adams", "Craig", "Augustine"],
+      "examples": ["God commands, therefore it is right", "Scripture reveals moral truth"]
+    },
+    "reason": {
+      "name": "Pure Reason",
+      "description": "Moral truths are discoverable through rational reflection alone",
+      "philosophers": ["Kant", "Parfit", "Korsgaard", "Scanlon"],
+      "examples": ["Categorical imperative", "What any rational agent would accept"]
+    },
+    "nature": {
+      "name": "Nature / Natural Law",
+      "description": "Morality is grounded in human nature or the natural order",
+      "philosophers": ["Aristotle", "Aquinas (Natural Law)", "Foot", "MacIntyre"],
+      "examples": ["Flourishing according to our nature", "What promotes natural function"]
+    },
+    "sentiment": {
+      "name": "Moral Sentiment / Intuition",
+      "description": "Morality is grounded in our emotional responses and moral intuitions",
+      "philosophers": ["Hume", "Smith", "Shaftesbury", "Haidt"],
+      "examples": ["Sympathy/empathy guides morality", "We feel what's right"]
+    },
+    "tradition": {
+      "name": "Tradition / Culture",
+      "description": "Morality comes from accumulated cultural wisdom and social practices",
+      "philosophers": ["Burke", "Oakeshott", "Confucius", "MacIntyre"],
+      "examples": ["Inherited practices contain wisdom", "Customs encode moral knowledge"]
+    }
+  },
+  "questions": [
+    {
+      "id": "auth_divine_reason",
+      "type": "scenario",
+      "text": "A medical student discovers that her religious tradition's prohibition on blood transfusions has no basis in the original sacred texts - it stems from a translation error made centuries ago. Scholars have proven this conclusively. Yet the religious authorities insist the prohibition must still be followed because it has become part of God's revealed will through tradition. When her own child needs a transfusion, what should guide her decision?",
+      "discriminates": ["divine", "reason"],
+      "options": [
+        {
+          "text": "Follow the religious authorities - God works through the tradition, and human scholarly analysis cannot override the community's understanding of divine will",
+          "effects": { "divine": 2, "reason": -1 }
+        },
+        {
+          "text": "Get the transfusion - reason has exposed an error, and authentic divine will cannot be based on mistranslation",
+          "effects": { "reason": 2, "divine": -1 }
+        },
+        {
+          "text": "Get the transfusion - a child's flourishing and health is what matters, not doctrinal disputes about texts",
+          "effects": { "nature": 2 }
+        },
+        {
+          "text": "Get the transfusion - her maternal instinct to save her child is a more reliable moral guide than any institution",
+          "effects": { "sentiment": 2 }
+        },
+        {
+          "text": "Look to how her community has actually navigated these cases - lived tradition often quietly accommodates medical necessity",
+          "effects": { "tradition": 2 }
+        }
+      ],
+      "tags": ["medical_ethics", "revelation_vs_reason", "translation"],
+      "source": "Inspired by debates in certain religious communities over medical interventions",
+      "notes": "Tests whether divine revelation or rational analysis has ultimate authority. The translation error makes the conflict stark."
+    },
+    {
+      "id": "auth_divine_nature",
+      "type": "scenario",
+      "text": "A Carthusian monk has lived in near-total silence and solitude for 20 years, as his order requires. Neuroscientists studying him find his brain shows signs of deterioration from isolation - humans evolved to need social connection. Yet the monk reports profound spiritual fulfillment and closeness to God. His abbot says this sacrifice of natural human needs is precisely what makes it holy. Should the monk continue this life?",
+      "discriminates": ["divine", "nature"],
+      "options": [
+        {
+          "text": "Yes - if God calls someone to this sacrifice, the damage to natural flourishing is the point; it's offering something costly",
+          "effects": { "divine": 2, "nature": -1 }
+        },
+        {
+          "text": "No - God gave us our nature, and any genuine calling must ultimately work with, not against, human flourishing",
+          "effects": { "nature": 2, "divine": -1 }
+        },
+        {
+          "text": "Analyze rationally: brain deterioration is harm; no coherent principle justifies destroying the very faculty needed to know God",
+          "effects": { "reason": 2 }
+        },
+        {
+          "text": "Trust the monk's sense of fulfillment - he reports profound meaning, and his lived experience outweighs external measurements",
+          "effects": { "sentiment": 2 }
+        },
+        {
+          "text": "Monasticism has traditionally adapted - the Carthusians themselves reformed practices over centuries when they proved too extreme",
+          "effects": { "tradition": 2 }
+        }
+      ],
+      "tags": ["monasticism", "solitude", "sacrifice", "flourishing"],
+      "source": "Based on real debates about extreme asceticism in religious life",
+      "notes": "Tests whether divine calling or human flourishing has ultimate authority. The monk's subjective fulfillment complicates the nature position."
+    },
+    {
+      "id": "auth_divine_sentiment",
+      "type": "scenario",
+      "text": "You're studying the Hebrew Bible and encounter the command for the Israelites to kill every man, woman, and child of the Amalekites (1 Samuel 15). A respected theologian explains that God had morally sufficient reasons we cannot understand. But your moral intuition screams that commanding the slaughter of children can never be right, no matter who commands it. How do you respond?",
+      "discriminates": ["divine", "sentiment"],
+      "options": [
+        {
+          "text": "Trust that God had sufficient reasons - my finite moral intuitions cannot judge the infinite wisdom of God",
+          "effects": { "divine": 2, "sentiment": -1 }
+        },
+        {
+          "text": "Trust my moral revulsion - if something feels this deeply wrong, that's a more reliable guide than any interpretation of ancient texts",
+          "effects": { "sentiment": 2, "divine": -1 }
+        },
+        {
+          "text": "Reason it through: no logically consistent ethical system can permit commanding child-slaughter; the passage must be interpreted differently",
+          "effects": { "reason": 2 }
+        },
+        {
+          "text": "Such commands corrupt human character and flourishing - they cannot represent genuine moral guidance, regardless of source",
+          "effects": { "nature": 2 }
+        },
+        {
+          "text": "Most faith traditions have developed sophisticated ways of reading such passages non-literally; trust that interpretive tradition",
+          "effects": { "tradition": 2 }
+        }
+      ],
+      "tags": ["divine_command", "moral_intuition", "genocide", "theodicy"],
+      "source": "The Amalekite genocide - a classic challenge in philosophy of religion",
+      "notes": "Tests whether divine command or moral sentiment has authority. Uses a case where many people's moral intuitions conflict with religious texts."
+    },
+    {
+      "id": "auth_divine_tradition",
+      "type": "scenario",
+      "text": "In 1978, the president of the LDS Church announced a revelation from God that Black men could now hold the priesthood, reversing 130 years of church doctrine and practice. Some members rejoiced at the change; others worried that 'continuing revelation' could overturn any tradition. If a new prophet today claimed a revelation reversing something your faith has taught for a millennium, how would you evaluate it?",
+      "discriminates": ["divine", "tradition"],
+      "options": [
+        {
+          "text": "Take it seriously - if God truly spoke, new revelation can overturn even ancient tradition; that's how faith grows",
+          "effects": { "divine": 2, "tradition": -1 }
+        },
+        {
+          "text": "Be deeply skeptical - a thousand years of collective wisdom should not be overturned by one person's claimed vision",
+          "effects": { "tradition": 2, "divine": -1 }
+        },
+        {
+          "text": "Test it logically - if the change corrects an obvious injustice (like racial exclusion), reason confirms the new revelation; if it creates injustice, reason rejects it",
+          "effects": { "reason": 2 }
+        },
+        {
+          "text": "If the change promotes human flourishing better than the old practice (as ending racial exclusion does), that's evidence for its validity",
+          "effects": { "nature": 2 }
+        },
+        {
+          "text": "Trust your moral feeling about the change itself - if it feels like justice finally arriving, that's meaningful data",
+          "effects": { "sentiment": 2 }
+        }
+      ],
+      "tags": ["revelation", "tradition", "religious_change", "prophets"],
+      "source": "Based on the 1978 LDS revelation and similar historical cases",
+      "notes": "Tests whether direct divine revelation or accumulated traditional wisdom has authority. Historical example makes it concrete."
+    },
+    {
+      "id": "auth_reason_nature",
+      "type": "scenario",
+      "text": "A game theorist proves mathematically that in a particular negotiation, telling a specific lie would make everyone better off - both parties would get more of what they want, and no one would be harmed. The math is airtight. Yet something about calculated deception - treating another person as a problem to be optimized rather than a being to relate to honestly - seems to violate authentic human connection. What should guide you?",
+      "discriminates": ["reason", "nature"],
+      "options": [
+        {
+          "text": "The math - if rational analysis shows everyone benefits, my fuzzy intuitions about 'authentic connection' shouldn't override clear reasoning",
+          "effects": { "reason": 2, "nature": -1 }
+        },
+        {
+          "text": "Authentic human relating - we're the kind of creatures who flourish through honest connection; treating others as optimization problems corrupts something essential",
+          "effects": { "nature": 2, "reason": -1 }
+        },
+        {
+          "text": "Scripture generally condemns deception - 'thou shalt not bear false witness' settles it regardless of calculated outcomes",
+          "effects": { "divine": 2 }
+        },
+        {
+          "text": "Something feels wrong about calculated deception even when the numbers work out - trust that moral unease",
+          "effects": { "sentiment": 2 }
+        },
+        {
+          "text": "Business ethics has developed norms against deception precisely because calculated lies erode trust over time - follow that wisdom",
+          "effects": { "tradition": 2 }
+        }
+      ],
+      "tags": ["deception", "game_theory", "authentic_relating", "optimization"],
+      "source": "The tension between rational calculation and natural human relating",
+      "notes": "Tests whether pure reason or nature/flourishing has priority. Game theory makes the rational case maximally strong."
+    },
+    {
+      "id": "auth_reason_sentiment",
+      "type": "scenario",
+      "text": "A philosopher presents you with an argument: premises you accept, logical steps you cannot fault, yet the conclusion is that it would be permissible to harvest organs from one healthy person to save five dying patients. You've checked the argument repeatedly and cannot find the flaw. But every fiber of your being recoils at the conclusion. What should you trust?",
+      "discriminates": ["reason", "sentiment"],
+      "options": [
+        {
+          "text": "The argument - if I cannot find a flaw in valid reasoning from premises I accept, my emotional recoil is probably just bias or squeamishness",
+          "effects": { "reason": 2, "sentiment": -1 }
+        },
+        {
+          "text": "My recoil - when logic leads to monstrous conclusions, that's evidence the argument has a hidden flaw I haven't found yet; moral intuitions are data",
+          "effects": { "sentiment": 2, "reason": -1 }
+        },
+        {
+          "text": "Divine teaching on the sanctity of each individual life forbids treating any person as mere means - harvesting is wrong",
+          "effects": { "divine": 2 }
+        },
+        {
+          "text": "Genuine human flourishing requires security in one's own body - a society that harvests organs cannot truly flourish",
+          "effects": { "nature": 2 }
+        },
+        {
+          "text": "Medical ethics has consistently protected bodily integrity for good reason - trust that accumulated professional wisdom",
+          "effects": { "tradition": 2 }
+        }
+      ],
+      "tags": ["transplant", "logic_vs_intuition", "consequentialism", "deontology"],
+      "source": "The famous transplant thought experiment (Thomson)",
+      "notes": "Tests whether pure reason or moral sentiment has authority. The transplant case is deliberately chosen because most people's intuitions conflict with simple utilitarian logic."
+    },
+    {
+      "id": "auth_reason_tradition",
+      "type": "scenario",
+      "text": "Every year, your family gathers to perform a ritual that has been passed down for twelve generations: you burn a small amount of food 'for the ancestors' before the harvest meal. Your rationalist cousin points out this is pure superstition - the ancestors aren't eating anything, resources are being wasted, and there's no logical justification. Yet the ritual binds your family together in ways you can barely articulate. Should you continue it?",
+      "discriminates": ["reason", "tradition"],
+      "options": [
+        {
+          "text": "No - practices without rational justification shouldn't be continued just because 'we've always done it'; that's how superstition persists",
+          "effects": { "reason": 2, "tradition": -1 }
+        },
+        {
+          "text": "Yes - twelve generations have found meaning in this; the ritual carries wisdom about family bonds that reason alone cannot capture or replace",
+          "effects": { "tradition": 2, "reason": -1 }
+        },
+        {
+          "text": "If the ritual honors ancestors and aligns with divine teaching about gratitude and family, continue it - it's not superstition",
+          "effects": { "divine": 2 }
+        },
+        {
+          "text": "Continue it - the ritual promotes genuine family flourishing and connection, which matters more than superficial rationality",
+          "effects": { "nature": 2 }
+        },
+        {
+          "text": "Continue it if it still moves you; discontinue if it feels hollow - your authentic emotional response is the guide",
+          "effects": { "sentiment": 2 }
+        }
+      ],
+      "tags": ["ancestor_ritual", "tradition_vs_reason", "family", "superstition"],
+      "source": "Common in many cultures - rituals for ancestors",
+      "notes": "Tests whether rational justification or traditional wisdom has priority. The family-bonding aspect makes the tradition position sympathetic."
+    },
+    {
+      "id": "auth_nature_sentiment",
+      "type": "scenario",
+      "text": "Scientists discover that consuming a pill made from recently deceased humans (with their prior consent) dramatically extends lifespan and eliminates most diseases. It's perfectly safe, the 'donors' wanted to help others after death, and it would transform human health. But the practice fills almost everyone with visceral disgust. Given that it promotes flourishing while triggering revulsion, is the practice morally acceptable?",
+      "discriminates": ["nature", "sentiment"],
+      "options": [
+        {
+          "text": "Yes - what matters is objective human flourishing; our evolved disgust reactions aren't moral guides, they're just evolutionary baggage",
+          "effects": { "nature": 2, "sentiment": -1 }
+        },
+        {
+          "text": "No - our universal moral disgust is telling us something important about human dignity that the health benefits miss",
+          "effects": { "sentiment": 2, "nature": -1 }
+        },
+        {
+          "text": "No - most religious traditions teach that the body is sacred and must be treated with dignity, even after death",
+          "effects": { "divine": 2 }
+        },
+        {
+          "text": "Reason through it: if there's no principled difference from organ donation which we accept, then the disgust is irrational - yes, it's acceptable",
+          "effects": { "reason": 2 }
+        },
+        {
+          "text": "No - every human culture has traditions about respectful treatment of the dead; such universal practices reflect genuine wisdom",
+          "effects": { "tradition": 2 }
+        }
+      ],
+      "tags": ["cannibalism", "disgust", "longevity", "consent", "flourishing"],
+      "source": "A variation on moral intuitions about taboo trade-offs",
+      "notes": "Tests whether objective flourishing or moral sentiment has authority. Deliberately designed to create maximum tension between the two."
+    },
+    {
+      "id": "auth_nature_tradition",
+      "type": "scenario",
+      "text": "An anthropologist studies a tribe whose coming-of-age ritual involves painful scarification - young people receive cuts that leave permanent scars. The ritual is central to their identity and has been practiced for centuries. But she documents that participants show elevated stress hormones for months afterward, some infections occur, and a few people develop chronic pain. Tribal elders say the outsider cannot understand what the scars mean. Should the tradition continue?",
+      "discriminates": ["nature", "tradition"],
+      "options": [
+        {
+          "text": "No - traditions that cause measurable harm to human flourishing should evolve; cultures can find new ways to mark adulthood",
+          "effects": { "nature": 2, "tradition": -1 }
+        },
+        {
+          "text": "Yes - the ritual serves purposes of meaning, identity, and belonging that the anthropologist's measurements cannot capture; centuries of practice contain wisdom",
+          "effects": { "tradition": 2, "nature": -1 }
+        },
+        {
+          "text": "If the practice has spiritual meaning and connects people to the sacred, minor physical harm may be justified - many religions include sacrifice",
+          "effects": { "divine": 2 }
+        },
+        {
+          "text": "Analyze the actual data: if infections are rare and chronic pain affects only a few, the measured harms may be outweighed by social benefits",
+          "effects": { "reason": 2 }
+        },
+        {
+          "text": "The participants themselves report finding the ritual meaningful - their felt experience matters more than external measurement",
+          "effects": { "sentiment": 2 }
+        }
+      ],
+      "tags": ["scarification", "initiation", "tradition", "harm", "anthropology"],
+      "source": "Based on real anthropological debates about harmful cultural practices",
+      "notes": "Tests whether nature/flourishing or cultural tradition has authority. The measurable harm makes the nature position concrete."
+    },
+    {
+      "id": "auth_sentiment_tradition",
+      "type": "scenario",
+      "text": "You've grown up in a culture where arranged marriages are the norm - your parents had one, your grandparents had one, and everyone considers it perfectly fine. Families carefully vet potential partners for compatibility. Yet something in you rebels: you feel that choosing your own partner based on romantic love is essential to human dignity, and arranging marriages treats people like assets to be traded. Which is more reliable - your personal moral conviction or your culture's generations of accepted practice?",
+      "discriminates": ["sentiment", "tradition"],
+      "options": [
+        {
+          "text": "My personal conviction - individual conscience is the ultimate moral guide, even when it conflicts with cultural consensus; maybe I'm seeing something my culture has missed",
+          "effects": { "sentiment": 2, "tradition": -1 }
+        },
+        {
+          "text": "Cultural wisdom - if this practice has worked for generations and everyone accepts it, my dissenting feeling is probably just influence from other cultures, not moral insight",
+          "effects": { "tradition": 2, "sentiment": -1 }
+        },
+        {
+          "text": "Analyze both systems rationally - arranged marriages may actually produce more stable partnerships; don't assume romantic love is superior without evidence",
+          "effects": { "reason": 2 }
+        },
+        {
+          "text": "Follow your heart - humans are the kind of creatures who flourish through authentic emotional bonds; romantic love isn't a luxury, it's essential",
+          "effects": { "nature": 2 }
+        },
+        {
+          "text": "Many religious traditions teach that marriage is about family and community, not just individual romantic fulfillment - your culture may be wiser than you think",
+          "effects": { "divine": 2 }
+        }
+      ],
+      "tags": ["arranged_marriage", "autonomy", "conscience_vs_culture", "romance"],
+      "source": "The tension between individual moral conscience and cultural tradition",
+      "notes": "Tests whether individual moral intuitions or collective cultural wisdom has authority. Uses a case where many people in certain cultures actually have this conflict."
+    }
+  ],
+  "design_notes": {
+    "pairs_distinguished": {
+      "divine_reason": "auth_divine_reason - Blood transfusion and translation error",
+      "divine_nature": "auth_divine_nature - Carthusian monk and isolation",
+      "divine_sentiment": "auth_divine_sentiment - Amalekite genocide command",
+      "divine_tradition": "auth_divine_tradition - 1978 LDS revelation",
+      "reason_nature": "auth_reason_nature - Game theory proves lying helps everyone",
+      "reason_sentiment": "auth_reason_sentiment - Valid argument for organ harvesting",
+      "reason_tradition": "auth_reason_tradition - Ancestor food-burning ritual",
+      "nature_sentiment": "auth_nature_sentiment - Life-extending cannibalism pill",
+      "nature_tradition": "auth_nature_tradition - Scarification coming-of-age ritual",
+      "sentiment_tradition": "auth_sentiment_tradition - Arranged marriage intuition vs. culture"
+    },
+    "coverage": "Each question has 5 options, one clearly aligned with each of the 5 positions",
+    "total_questions": 10,
+    "design_philosophy": "Each scenario is concrete, memorable, and based on real-world cases or classic thought experiments. They are designed to create genuine tension between the two target positions while remaining engaging and thought-provoking."
+  }
+}

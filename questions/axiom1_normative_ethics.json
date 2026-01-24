@@ -1,0 +1,208 @@
+{
+  "axiom": "normative_ethics",
+  "description": "What makes an action morally right or wrong?",
+  "positions": {
+    "consequentialism": {
+      "name": "Consequentialism",
+      "description": "Actions are right if they produce good outcomes",
+      "philosophers": ["Mill", "Bentham", "Singer", "Sidgwick"]
+    },
+    "deontology": {
+      "name": "Deontology",
+      "description": "Actions are right if they follow moral rules/duties",
+      "philosophers": ["Kant", "Ross", "Korsgaard", "Scanlon"]
+    },
+    "virtue": {
+      "name": "Virtue Ethics",
+      "description": "Actions are right if they express good character",
+      "philosophers": ["Aristotle", "Anscombe", "MacIntyre", "Foot"]
+    },
+    "care": {
+      "name": "Care Ethics",
+      "description": "Actions are right if they maintain caring relationships",
+      "philosophers": ["Gilligan", "Noddings", "Held", "Ruddick"]
+    }
+  },
+  "questions": [
+    {
+      "id": "normative_trolley",
+      "type": "scenario",
+      "text": "A runaway trolley is heading toward five workers. You can pull a lever to divert it to another track, where it will kill one worker instead. What do you do?",
+      "discriminates": ["consequentialism", "deontology"],
+      "options": [
+        {
+          "text": "Pull the lever - saving five lives at the cost of one produces the best outcome",
+          "effects": { "consequentialism": 2 }
+        },
+        {
+          "text": "Don't pull - actively killing someone is morally different from letting people die",
+          "effects": { "deontology": 2 }
+        },
+        {
+          "text": "What matters is not just what I do, but why I act - either choice could be right if done from virtue, with full recognition of the tragedy",
+          "effects": { "virtue": 2 }
+        },
+        {
+          "text": "Consider who these people are - my obligations depend on my relationships and responsibilities to those involved",
+          "effects": { "care": 2 }
+        }
+      ],
+      "tags": ["trolley", "classic", "killing_vs_letting_die"],
+      "source": "Philippa Foot (1967)",
+      "notes": "Primarily distinguishes consequentialism (pull) from deontology (don't pull) based on the killing/letting die distinction. Virtue ethics focuses on character and motivation rather than the act itself. Care ethics focuses on particular relationships."
+    },
+    {
+      "id": "normative_partiality",
+      "type": "scenario",
+      "text": "You have enough money to either save your own child's life through expensive treatment, or donate to charity and save five children in another country. What should you do?",
+      "discriminates": ["consequentialism", "care"],
+      "options": [
+        {
+          "text": "Save the five children - impartially considered, five lives are worth more than one",
+          "effects": { "consequentialism": 2, "care": -1 }
+        },
+        {
+          "text": "Save your own child - you have a special duty to those you're responsible for",
+          "effects": { "deontology": 2 }
+        },
+        {
+          "text": "Save your own child - abandoning your child would be a failure of character no good parent could accept",
+          "effects": { "virtue": 2 }
+        },
+        {
+          "text": "Save your own child - the bond between parent and child is the foundation of morality itself; caring relationships must come first",
+          "effects": { "care": 2, "consequentialism": -1 }
+        }
+      ],
+      "tags": ["partiality", "family", "singer"],
+      "source": "Peter Singer's impartiality argument vs. care ethics critique",
+      "notes": "Sharply distinguishes consequentialism (impartial aggregation) from care ethics (relationships come first). Tests whether morality requires impartiality."
+    },
+    {
+      "id": "normative_motivation",
+      "type": "scenario",
+      "text": "A wealthy person donates millions to charity. Later you learn they did it entirely for tax benefits and public praise, feeling no genuine compassion. How does this affect your moral judgment?",
+      "discriminates": ["consequentialism", "virtue"],
+      "options": [
+        {
+          "text": "The donation is fully praiseworthy - the good outcomes are what matter, not the donor's motives",
+          "effects": { "consequentialism": 2, "virtue": -1 }
+        },
+        {
+          "text": "The action was right since they had a duty to help others, but the donor deserves no personal moral credit",
+          "effects": { "deontology": 2 }
+        },
+        {
+          "text": "Something important is missing - a truly good action flows from good character, not selfish calculation",
+          "effects": { "virtue": 2, "consequentialism": -1 }
+        },
+        {
+          "text": "The lack of genuine care matters - morality is about authentic responsiveness to others, not just going through the motions",
+          "effects": { "care": 2 }
+        }
+      ],
+      "tags": ["motivation", "character", "philanthropy"],
+      "source": "Aristotle on virtuous action requiring proper motivation",
+      "notes": "Sharply distinguishes consequentialism (only outcomes matter) from virtue ethics (character/motivation essential). The action produces the same good, but virtue ethics sees something morally lacking."
+    },
+    {
+      "id": "normative_heinz",
+      "type": "scenario",
+      "text": "A man's wife is dying. The only drug that could save her costs $10,000, which he cannot afford. The druggist refuses to lower the price. Should the man steal the drug?",
+      "discriminates": ["deontology", "care"],
+      "options": [
+        {
+          "text": "Yes, steal it - saving a life produces more good than respecting property",
+          "effects": { "consequentialism": 2 }
+        },
+        {
+          "text": "No - stealing is wrong, and wrong actions can't become right even for good reasons",
+          "effects": { "deontology": 2, "care": -1 }
+        },
+        {
+          "text": "Yes - a good person would be willing to break the law to save a loved one; anything else shows a defect of character",
+          "effects": { "virtue": 2 }
+        },
+        {
+          "text": "Yes - the relationship between husband and wife creates obligations that outweigh abstract rules about property",
+          "effects": { "care": 2, "deontology": -1 }
+        }
+      ],
+      "tags": ["heinz_dilemma", "kohlberg", "rules_vs_relationships"],
+      "source": "Kohlberg's Heinz Dilemma - Gilligan's critique",
+      "notes": "Classic dilemma from Gilligan's research. Distinguishes deontology (universal rules must be followed) from care ethics (particular relationships can override rules)."
+    },
+    {
+      "id": "normative_whistleblower",
+      "type": "scenario",
+      "text": "An employee discovers their company is committing minor fraud. Reporting it would be the right thing to do, but would devastate their loyal coworkers who depend on their jobs. What should they do?",
+      "discriminates": ["deontology", "virtue"],
+      "options": [
+        {
+          "text": "Report it - the good of exposing fraud outweighs the harm to coworkers",
+          "effects": { "consequentialism": 2 }
+        },
+        {
+          "text": "Report it - you have a duty to be honest and uphold the law, regardless of consequences to relationships",
+          "effects": { "deontology": 2, "virtue": -1 }
+        },
+        {
+          "text": "Consider what a person of practical wisdom would do - courage matters, but so does compassion; seek a path that honors both",
+          "effects": { "virtue": 2, "deontology": -1 }
+        },
+        {
+          "text": "Consider your responsibilities to your coworkers - morality isn't just about following rules but about how your actions affect those who depend on you",
+          "effects": { "care": 2 }
+        }
+      ],
+      "tags": ["whistleblowing", "loyalty", "honesty"],
+      "source": "Conflict between rule-following and situational judgment",
+      "notes": "Distinguishes deontology (duty to report regardless of context) from virtue ethics (practical wisdom balances competing virtues in context). A deontologist follows the rule; a virtue ethicist seeks the virtuous middle path."
+    },
+    {
+      "id": "normative_friend_advice",
+      "type": "scenario",
+      "text": "Your close friend excitedly tells you they've quit their stable job to pursue a business idea you believe will fail. They haven't asked for advice - they want your enthusiasm and support. What should you do?",
+      "discriminates": ["virtue", "care"],
+      "options": [
+        {
+          "text": "Share your concerns - honest feedback now could prevent serious financial harm later",
+          "effects": { "consequentialism": 2 }
+        },
+        {
+          "text": "Tell the truth - you have a duty to be honest with friends, even when it's uncomfortable",
+          "effects": { "deontology": 2 }
+        },
+        {
+          "text": "Share your honest view - a true friend speaks difficult truths; withholding your genuine concerns would be a failure of character",
+          "effects": { "virtue": 2, "care": -1 }
+        },
+        {
+          "text": "Be present to what your friend needs right now - they want support, not judgment; the relationship calls for encouragement in this moment",
+          "effects": { "care": 2, "virtue": -1 }
+        }
+      ],
+      "tags": ["friendship", "honesty", "support", "relationships"],
+      "source": "Virtue of honesty vs. care ethics' emphasis on responsiveness to particular needs",
+      "notes": "Distinguishes virtue ethics (honesty/truthfulness is a virtue that a good friend exercises) from care ethics (responsiveness to what this particular person needs from you in this relationship right now). Different ACTIONS: virtue ethics says speak your concerns; care ethics says offer support."
+    }
+  ],
+  "design_notes": {
+    "pairs_distinguished": {
+      "consequentialism_deontology": "normative_trolley - Different actions (pull vs don't pull) based on outcome-focus vs rule-focus",
+      "consequentialism_care": "normative_partiality - Different actions (save five strangers vs save your child) based on impartiality vs partiality",
+      "consequentialism_virtue": "normative_motivation - Different judgments of the same action based on whether motivation matters morally",
+      "deontology_care": "normative_heinz - Different actions (don't steal vs steal) based on universal rules vs particular relationships",
+      "deontology_virtue": "normative_whistleblower - Different approaches (follow rule vs exercise practical wisdom) based on rule-following vs situational virtue",
+      "virtue_care": "normative_friend_advice - Different actions (speak honest concerns vs. offer support) based on virtue of honesty vs. responsiveness to relational needs"
+    },
+    "coverage": "Each question has 4 options, one clearly aligned with each of the 4 positions",
+    "sources": [
+      "Philippa Foot - Trolley Problem",
+      "Peter Singer - Famine, Affluence, and Morality",
+      "Aristotle - Nicomachean Ethics on motivation",
+      "Lawrence Kohlberg / Carol Gilligan - Heinz Dilemma",
+      "Care Ethics literature on relational morality"
+    ]
+  }
+}

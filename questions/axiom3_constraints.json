@@ -1,0 +1,109 @@
+{
+  "axiom": "constraints",
+  "description": "Are there absolute moral rules, or do circumstances determine what's right?",
+  "positions": {
+    "absolutism": {
+      "name": "Moral Absolutism",
+      "description": "Some actions are always wrong regardless of consequences or circumstances",
+      "philosophers": ["Kant", "Aquinas", "Anscombe", "Finnis"],
+      "examples": ["Never torture", "Never kill innocents", "Never lie"]
+    },
+    "threshold": {
+      "name": "Threshold Deontology",
+      "description": "Moral rules hold until consequences become sufficiently dire, then can be overridden",
+      "philosophers": ["Moore", "Kamm", "Nozick"],
+      "examples": ["Don't torture, unless it saves thousands", "Rules matter but have limits"]
+    },
+    "contextualism": {
+      "name": "Moral Contextualism",
+      "description": "The rightness of actions depends entirely on context and circumstances",
+      "philosophers": ["Fletcher (Situation Ethics)", "Dewey", "Some utilitarians"],
+      "examples": ["Each situation is unique", "No universal rules", "Context determines everything"]
+    }
+  },
+  "questions": [
+    {
+      "id": "constraints_catastrophe",
+      "type": "scenario",
+      "text": "A terrorist has planted a nuclear bomb that will kill 100,000 people in one hour. You have captured him. The ONLY way to get him to reveal the bomb's location in time is to torture him. Would this be morally permissible?",
+      "discriminates": ["absolutism", "threshold"],
+      "options": [
+        {
+          "text": "Never - torture is absolutely wrong, even when the stakes are catastrophic; we cannot become monsters to fight monsters",
+          "effects": { "absolutism": 2, "threshold": -1 }
+        },
+        {
+          "text": "Yes, in this case - torture is normally deeply wrong, but 100,000 lives crosses a threshold where the rule must yield",
+          "effects": { "threshold": 2, "absolutism": -1 }
+        },
+        {
+          "text": "It depends on the full context - I'd need to know more about the situation before making any judgment",
+          "effects": { "contextualism": 2 }
+        }
+      ],
+      "tags": ["torture", "ticking_bomb", "catastrophic_stakes"],
+      "source": "Ticking time bomb scenario",
+      "notes": "Tests whether ANY consequences can override moral rules. Absolutism says no rule can be broken regardless of stakes. Threshold says rules CAN be overridden when consequences are dire enough - and this scenario is specifically designed to be past that threshold."
+    },
+    {
+      "id": "constraints_medium_stakes",
+      "type": "scenario",
+      "text": "You're hiding refugees from a violent regime. Soldiers knock on your door and ask directly: 'Are you hiding anyone?' If you lie, they leave. If you tell the truth or stay silent, they'll search and find the refugees, who will be killed. Should you lie?",
+      "discriminates": ["absolutism", "contextualism"],
+      "options": [
+        {
+          "text": "No - lying is intrinsically wrong; I must find another way or accept the consequences, but I cannot directly lie",
+          "effects": { "absolutism": 2, "contextualism": -1 }
+        },
+        {
+          "text": "Yes - while lying is normally wrong, this extreme situation justifies breaking the rule to save lives",
+          "effects": { "threshold": 2 }
+        },
+        {
+          "text": "Yes - and calling this 'lying' misses the point; morality isn't about following rules but responding wisely to each unique situation",
+          "effects": { "contextualism": 2, "absolutism": -1 }
+        }
+      ],
+      "tags": ["lying", "protection", "classic_dilemma"],
+      "source": "Kant's lying to murderers dilemma",
+      "notes": "Tests whether moral rules are genuine constraints that bind even when breaking them seems obviously right. Absolutism treats 'do not lie' as exceptionless. Contextualism denies that rules work this way - context determines everything. The key difference: absolutism sees a genuine moral cost in lying even here; contextualism doesn't frame it as rule-breaking at all."
+    },
+    {
+      "id": "constraints_low_stakes",
+      "type": "scenario",
+      "text": "You promised to help a friend move apartments this Saturday. A few days later, you're offered a ticket to a concert you've wanted to attend for years - it's the same day. Your friend would be disappointed but could manage with other help. Should you break your promise?",
+      "discriminates": ["threshold", "contextualism"],
+      "options": [
+        {
+          "text": "No - a promise creates a real moral obligation; wanting to go to a concert doesn't come close to justifying breaking it",
+          "effects": { "threshold": 2, "contextualism": -1 }
+        },
+        {
+          "text": "It depends on the details - how important is the concert to me? How difficult is the move? Can I make it up to my friend? There's no universal rule here",
+          "effects": { "contextualism": 2, "threshold": -1 }
+        },
+        {
+          "text": "No - promises must be kept, period; a commitment is a commitment regardless of what else comes up",
+          "effects": { "absolutism": 2 }
+        }
+      ],
+      "tags": ["promises", "everyday_ethics", "low_stakes"],
+      "source": "Everyday moral dilemmas",
+      "notes": "Tests the key distinction between Threshold and Contextualism. Both would break rules in extreme cases, but in LOW-stakes cases they diverge: Threshold says the promise creates genuine moral weight that a concert can't override. Contextualism says there's no such 'weight' - just competing contextual factors to weigh. The stakes are deliberately ordinary to isolate this distinction."
+    }
+  ],
+  "design_notes": {
+    "pairs_distinguished": {
+      "absolutism_threshold": "constraints_catastrophe - Tests whether ANY stakes can override moral rules (absolutism: no, threshold: yes when dire enough)",
+      "absolutism_contextualism": "constraints_medium_stakes - Tests whether rules are genuine constraints vs. context-dependent judgments",
+      "threshold_contextualism": "constraints_low_stakes - Tests whether rules create real moral weight requiring proportional justification (threshold: yes) or are just factors in contextual judgment (contextualism: no inherent weight)"
+    },
+    "coverage": "Each question has 3 options, one clearly aligned with each of the 3 positions",
+    "total_questions": 3,
+    "key_distinctions": {
+      "absolutism_vs_threshold": "Both believe in moral rules. Absolutism says they can NEVER be overridden. Threshold says they CAN be overridden when consequences become sufficiently dire.",
+      "absolutism_vs_contextualism": "Absolutism says some acts are intrinsically wrong regardless of context. Contextualism says NO act is intrinsically wrong - context determines everything.",
+      "threshold_vs_contextualism": "Both would break 'rules' in extreme cases. But Threshold treats rules as genuine constraints requiring OVERRIDING with proportional justification. Contextualism doesn't believe in rules as constraints at all - just useful generalizations about what usually works."
+    }
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "axiom": "human_problem",
+  "description": "What is the fundamental problem with the human condition?",
+  "positions": {
+    "ignorance": {
+      "name": "Ignorance / Delusion",
+      "description": "We lack knowledge of truth and reality; false beliefs cause suffering",
+      "philosophers": ["Buddha (avidya)", "Plato", "Socrates", "Spinoza"],
+      "examples": ["Prisoners in Plato's cave", "Ignorance of our true nature", "Education as liberation"]
+    },
+    "craving": {
+      "name": "Craving / Attachment",
+      "description": "We cling to transient things and desire what we cannot have or keep",
+      "philosophers": ["Buddha (tanha)", "Epictetus", "Marcus Aurelius", "Schopenhauer"],
+      "examples": ["Desire for permanence in impermanent world", "Attachment to outcomes", "The will driving us endlessly"]
+    },
+    "sin": {
+      "name": "Moral Failure / Sin",
+      "description": "We have a corrupted nature that inclines us toward wrongdoing and separates us from the good",
+      "philosophers": ["Augustine", "Aquinas", "Luther", "Kierkegaard"],
+      "examples": ["Original sin", "The flesh warring against the spirit", "Pride as the root of evil"]
+    },
+    "injustice": {
+      "name": "Social Injustice / Oppression",
+      "description": "Oppressive systems, power structures, and material conditions cause suffering",
+      "philosophers": ["Marx", "Gutierrez", "MLK", "Fanon", "Critical theorists"],
+      "examples": ["Exploitation of workers", "Systemic racism", "Colonial oppression", "Economic inequality"]
+    },
+    "meaninglessness": {
+      "name": "Meaninglessness / Absurdity",
+      "description": "We face an indifferent universe without inherent purpose; existence precedes essence",
+      "philosophers": ["Camus", "Sartre", "Nietzsche", "Beckett"],
+      "examples": ["The absurd", "God is dead", "Waiting for Godot", "The Myth of Sisyphus"]
+    }
+  },
+  "questions": [
+    {
+      "id": "hp_ignorance_craving",
+      "type": "scenario",
+      "text": "Your friend finally gets the promotion she's wanted for years. Within three months, she's already anxious about the next level and no happier than before. What's at the root of her dissatisfaction?",
+      "discriminates": ["ignorance", "craving"],
+      "options": [
+        {
+          "text": "She never really examined what would make her happy - she pursued what society told her to want without questioning it",
+          "effects": { "ignorance": 2, "craving": -1 }
+        },
+        {
+          "text": "The nature of wanting itself - no achievement ever satisfies because the mind just grasps for the next thing; it's not about knowing better",
+          "effects": { "craving": 2, "ignorance": -1 }
+        },
+        {
+          "text": "Her ambition has become a kind of greed - she's let a desire for status corrupt her character",
+          "effects": { "sin": 2 }
+        },
+        {
+          "text": "A workplace culture that keeps moving the goalposts to extract more labor from people",
+          "effects": { "injustice": 2 }
+        },
+        {
+          "text": "She's confronting what we all eventually face - that the universe doesn't hand us purpose; achievements can't fill a gap that only we can fill",
+          "effects": { "meaninglessness": 2 }
+        }
+      ],
+      "tags": ["career", "hedonic_treadmill", "satisfaction"],
+      "notes": "Tests whether restlessness comes from not knowing what we really want (ignorance) or from the nature of desire itself (craving)."
+    },
+    {
+      "id": "hp_ignorance_sin",
+      "type": "scenario",
+      "text": "A doctor knows everything about the health risks of obesity, yet eats compulsively and gains weight year after year. She can recite the statistics but can't change her behavior. What explains this gap between knowing and doing?",
+      "discriminates": ["ignorance", "sin"],
+      "options": [
+        {
+          "text": "Her knowledge is only intellectual - if she truly, deeply felt the reality of what she knows, she would change; real understanding transforms",
+          "effects": { "ignorance": 2, "sin": -1 }
+        },
+        {
+          "text": "Something is broken in her will - she sees the good but cannot choose it; knowledge alone is powerless against our disordered desires",
+          "effects": { "sin": 2, "ignorance": -1 }
+        },
+        {
+          "text": "She's attached to comfort and the pleasure of eating - the craving is stronger than any reason",
+          "effects": { "craving": 2 }
+        },
+        {
+          "text": "A food industry designed to addict people and a healthcare system that doesn't support her",
+          "effects": { "injustice": 2 }
+        },
+        {
+          "text": "She's avoiding the weight of existence itself - the burden of being a free being who must choose how to live without a script",
+          "effects": { "meaninglessness": 2 }
+        }
+      ],
+      "tags": ["akrasia", "weakness_of_will", "health", "addiction"],
+      "source": "The classical problem of akrasia (weakness of will)",
+      "notes": "Tests whether moral failure is really intellectual failure (Socrates) or genuine corruption of the will (Augustine)."
+    },
+    {
+      "id": "hp_ignorance_injustice",
+      "type": "scenario",
+      "text": "A factory worker earns poverty wages and believes she deserves no better - 'that's just how the world works,' she says. She votes against policies that would help her. What's the deeper problem here?",
+      "discriminates": ["ignorance", "injustice"],
+      "options": [
+        {
+          "text": "She's been denied access to education and critical thinking - if she understood how the economy actually works, she'd fight for change",
+          "effects": { "ignorance": 2, "injustice": -1 }
+        },
+        {
+          "text": "She's been systematically exploited and her beliefs are a product of that exploitation - change her conditions and her consciousness will follow",
+          "effects": { "injustice": 2, "ignorance": -1 }
+        },
+        {
+          "text": "She's attached to the security of the familiar - even unjust stability feels safer than uncertain change",
+          "effects": { "craving": 2 }
+        },
+        {
+          "text": "There's something in human nature that makes us accept hierarchies we should resist - a flaw that education alone won't fix",
+          "effects": { "sin": 2 }
+        },
+        {
+          "text": "The deeper issue is that life doesn't come with built-in meaning - she's clinging to a limiting story because the alternative is facing that freedom",
+          "effects": { "meaninglessness": 2 }
+        }
+      ],
+      "tags": ["false_consciousness", "class", "ideology", "oppression"],
+      "notes": "Tests whether false beliefs cause oppression (idealist) or oppression causes false beliefs (materialist)."
+    },
+    {
+      "id": "hp_ignorance_meaninglessness",
+      "type": "scenario",
+      "text": "After years of therapy, meditation, and self-help books, a seeker feels she understands herself completely - her childhood wounds, her patterns, her defenses. Yet she still feels a persistent emptiness. What's happening?",
+      "discriminates": ["ignorance", "meaninglessness"],
+      "options": [
+        {
+          "text": "She hasn't found the deepest truth yet - self-knowledge is the beginning, not the end; there's wisdom that goes beyond psychology",
+          "effects": { "ignorance": 2, "meaninglessness": -1 }
+        },
+        {
+          "text": "She's arrived at the human condition itself - the absence of given meaning that we all must eventually face and respond to",
+          "effects": { "meaninglessness": 2, "ignorance": -1 }
+        },
+        {
+          "text": "She's still attached to the idea that understanding will bring peace - her seeking itself is the problem",
+          "effects": { "craving": 2 }
+        },
+        {
+          "text": "Her soul longs for something beyond herself - only connection to the transcendent can fill that space",
+          "effects": { "sin": 2 }
+        },
+        {
+          "text": "Individual healing can only go so far in a sick society - her emptiness reflects collective wounds",
+          "effects": { "injustice": 2 }
+        }
+      ],
+      "tags": ["therapy", "self_knowledge", "emptiness", "seeking"],
+      "notes": "Tests whether more understanding leads to fulfillment or reveals fundamental meaninglessness."
+    },
+    {
+      "id": "hp_craving_sin",
+      "type": "scenario",
+      "text": "A married man deletes a dating app from his phone for the hundredth time. He keeps reinstalling it, even though he's never actually met anyone. He feels ashamed but can't seem to stop. What's driving this cycle?",
+      "discriminates": ["craving", "sin"],
+      "options": [
+        {
+          "text": "A craving that arises and passes like any other - he's caught in a pattern of wanting that has its own momentum, not a moral failing",
+          "effects": { "craving": 2, "sin": -1 }
+        },
+        {
+          "text": "A corruption in his will - he's choosing betrayal in his heart over and over; this is about character, not just desire",
+          "effects": { "sin": 2, "craving": -1 }
+        },
+        {
+          "text": "He doesn't really understand his own motivations - if he examined why he craves novelty, the compulsion would lose its power",
+          "effects": { "ignorance": 2 }
+        },
+        {
+          "text": "A tech industry that profits from hijacking our attention and stimulating our worst impulses",
+          "effects": { "injustice": 2 }
+        },
+        {
+          "text": "He's fleeing from the weight of his own existence - the burden of having to create meaning in a life that doesn't come pre-packaged with purpose",
+          "effects": { "meaninglessness": 2 }
+        }
+      ],
+      "tags": ["temptation", "compulsion", "fidelity", "technology"],
+      "notes": "Tests whether moral struggles are about impersonal craving patterns or responsible moral choice."
+    },
+    {
+      "id": "hp_craving_injustice",
+      "type": "scenario",
+      "text": "Despite making good money, a family is always in debt - the latest phones, bigger TV, nicer car. They feel constantly behind. The parents work overtime to afford things that don't make them happy. What's the real trap here?",
+      "discriminates": ["craving", "injustice"],
+      "options": [
+        {
+          "text": "The restless wanting that's built into the human mind - even without ads and social pressure, we'd still chase after more",
+          "effects": { "craving": 2, "injustice": -1 }
+        },
+        {
+          "text": "An economic system that manufactures desires and traps people in cycles of work and consumption to benefit the wealthy",
+          "effects": { "injustice": 2, "craving": -1 }
+        },
+        {
+          "text": "They've never really thought about what matters - if they examined their values, they'd realize possessions don't fulfill",
+          "effects": { "ignorance": 2 }
+        },
+        {
+          "text": "A subtle greed and envy that's taken root in their hearts - they've let material things become idols",
+          "effects": { "sin": 2 }
+        },
+        {
+          "text": "They're running from the fundamental human challenge - having to decide for themselves what makes life worthwhile, with no guaranteed answers",
+          "effects": { "meaninglessness": 2 }
+        }
+      ],
+      "tags": ["consumerism", "debt", "keeping_up_with_joneses", "capitalism"],
+      "notes": "Tests whether consumer craving is natural (craving) or manufactured by systems (injustice)."
+    },
+    {
+      "id": "hp_craving_meaninglessness",
+      "type": "scenario",
+      "text": "A man spent his whole life building a business empire. Now retired and wealthy beyond measure, he sits in his mansion feeling utterly hollow. His therapist says he was chasing the wrong things. His philosopher friend says he's finally facing reality. Who's closer to the truth?",
+      "discriminates": ["craving", "meaninglessness"],
+      "options": [
+        {
+          "text": "The therapist - he pursued external achievements thinking they'd bring fulfillment; learn to want differently and contentment is possible",
+          "effects": { "craving": 2, "meaninglessness": -1 }
+        },
+        {
+          "text": "The philosopher - he's finally facing what was always true: life has no built-in purpose, and now he must confront that directly",
+          "effects": { "meaninglessness": 2, "craving": -1 }
+        },
+        {
+          "text": "He never understood what truly matters - wisdom, relationships, meaning beyond money; his ignorance led him astray",
+          "effects": { "ignorance": 2 }
+        },
+        {
+          "text": "He neglected his soul in pursuit of worldly success - only spiritual connection could have filled that space",
+          "effects": { "sin": 2 }
+        },
+        {
+          "text": "He built his wealth on the backs of others - his hollowness is the cost of participating in exploitation",
+          "effects": { "injustice": 2 }
+        }
+      ],
+      "tags": ["wealth", "retirement", "emptiness", "purpose"],
+      "notes": "Tests whether emptiness comes from the structure of desire or life's fundamental absurdity."
+    },
+    {
+      "id": "hp_sin_injustice",
+      "type": "scenario",
+      "text": "A pharmaceutical company executives suppressed studies showing their painkiller was addictive. Thousands became addicted; many died. Were they evil people, or were they trapped in an evil system?",
+      "discriminates": ["sin", "injustice"],
+      "options": [
+        {
+          "text": "They were morally responsible individuals who chose profit over human life - different people in those positions could have chosen differently",
+          "effects": { "sin": 2, "injustice": -1 }
+        },
+        {
+          "text": "The system made them - corporate incentives guarantee someone will do this; change the incentives, not just the people",
+          "effects": { "injustice": 2, "sin": -1 }
+        },
+        {
+          "text": "They didn't really grasp what they were doing - if they truly understood the suffering they would cause, they wouldn't have done it",
+          "effects": { "ignorance": 2 }
+        },
+        {
+          "text": "They were attached to their salaries, status, and lifestyle - craving blinded them to consequences",
+          "effects": { "craving": 2 }
+        },
+        {
+          "text": "The deeper problem is that there's no cosmic justice to appeal to - humans must create meaning and ethics in a universe that provides neither",
+          "effects": { "meaninglessness": 2 }
+        }
+      ],
+      "tags": ["opioid_crisis", "corporate_responsibility", "structural_evil"],
+      "source": "The opioid crisis and debates about corporate vs. individual responsibility",
+      "notes": "Tests whether wrongdoing stems primarily from individual moral failure or structural conditions."
+    },
+    {
+      "id": "hp_sin_meaninglessness",
+      "type": "scenario",
+      "text": "A man who committed terrible acts in war now argues that morality is just a social construct - 'In the chaos, I saw that good and evil are stories we tell ourselves.' Is he rationalizing guilt, or has he glimpsed something true?",
+      "discriminates": ["sin", "meaninglessness"],
+      "options": [
+        {
+          "text": "Rationalizing - he knows in his heart what he did was wrong; his nihilism is a defense against unbearable guilt",
+          "effects": { "sin": 2, "meaninglessness": -1 }
+        },
+        {
+          "text": "He's glimpsed a real truth - that morality isn't written into the cosmos; we're thrown into existence and must create our own values, which is a heavy burden",
+          "effects": { "meaninglessness": 2, "sin": -1 }
+        },
+        {
+          "text": "He experienced something he couldn't understand - with the right framework and education, he could process it without nihilism",
+          "effects": { "ignorance": 2 }
+        },
+        {
+          "text": "He became attached to survival at any cost - his moral sense was overwhelmed by primal craving to live",
+          "effects": { "craving": 2 }
+        },
+        {
+          "text": "War itself is the crime - he's a victim too, shaped by systems of violence and nationalism",
+          "effects": { "injustice": 2 }
+        }
+      ],
+      "tags": ["war", "moral_injury", "nihilism", "conscience"],
+      "notes": "Tests whether moral truth is real (sin view) or a construction that extreme circumstances reveal (meaninglessness)."
+    },
+    {
+      "id": "hp_injustice_meaninglessness",
+      "type": "scenario",
+      "text": "After decades of activism, an organizer watches a hard-won reform get gutted by the next administration. 'We keep pushing the boulder up the hill, and it keeps rolling back down,' she says. Is the struggle worth continuing?",
+      "discriminates": ["injustice", "meaninglessness"],
+      "options": [
+        {
+          "text": "Yes - each victory mattered to real people; setbacks are part of progress; the arc of history does bend toward justice, slowly",
+          "effects": { "injustice": 2, "meaninglessness": -1 }
+        },
+        {
+          "text": "She's confronting the absurd - there's no cosmic guarantee her work mattered, and sitting with that uncertainty is the real human challenge",
+          "effects": { "meaninglessness": 2, "injustice": -1 }
+        },
+        {
+          "text": "She was fighting with incomplete understanding - better analysis of power would have led to more durable victories",
+          "effects": { "ignorance": 2 }
+        },
+        {
+          "text": "She was attached to seeing results - if she acted from duty without grasping for outcomes, she'd be at peace",
+          "effects": { "craving": 2 }
+        },
+        {
+          "text": "Political change without spiritual transformation never lasts - only changing hearts, not laws, makes a difference",
+          "effects": { "sin": 2 }
+        }
+      ],
+      "tags": ["activism", "burnout", "sisyphus", "progress"],
+      "source": "The disillusionment of long-term activists",
+      "notes": "Tests whether political struggle has meaning (injustice) or is ultimately futile (meaninglessness)."
+    }
+  ],
+  "design_notes": {
+    "pairs_distinguished": {
+      "ignorance_craving": "hp_ignorance_craving - Promotion doesn't satisfy",
+      "ignorance_sin": "hp_ignorance_sin - Doctor can't stop eating",
+      "ignorance_injustice": "hp_ignorance_injustice - Factory worker votes against herself",
+      "ignorance_meaninglessness": "hp_ignorance_meaninglessness - Seeker still feels empty",
+      "craving_sin": "hp_craving_sin - Man keeps reinstalling dating app",
+      "craving_injustice": "hp_craving_injustice - Family always in debt",
+      "craving_meaninglessness": "hp_craving_meaninglessness - Retired tycoon feels hollow",
+      "sin_injustice": "hp_sin_injustice - Pharma executives and opioids",
+      "sin_meaninglessness": "hp_sin_meaninglessness - War veteran's nihilism",
+      "injustice_meaninglessness": "hp_injustice_meaninglessness - Activist sees reform gutted"
+    },
+    "coverage": "Each question has 5 options, one clearly aligned with each of the 5 positions",
+    "total_questions": 10,
+    "design_philosophy": "Scenarios are naturalistic without labeling philosophies. The tensions emerge organically from concrete situations."
+  }
+}
+

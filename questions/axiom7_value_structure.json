@@ -1,0 +1,105 @@
+{
+  "axiom": "value_structure",
+  "description": "Are there many irreducible goods that can conflict, or is there one ultimate value to which all others reduce?",
+  "positions": {
+    "monist": {
+      "name": "Value Monism",
+      "description": "There is one ultimate good (happiness, duty, God's will, etc.); apparent conflicts between values can theoretically be resolved",
+      "philosophers": ["Bentham", "Mill (arguably)", "Plato", "Aquinas", "Most religious ethics"],
+      "examples": ["Utility maximization", "The Form of the Good", "God's perfect plan", "Summum bonum"]
+    },
+    "moderate": {
+      "name": "Weak Pluralism / Prioritized Values",
+      "description": "Multiple genuine values exist, but some hierarchy or procedure can usually resolve conflicts",
+      "philosophers": ["Ross", "Rawls", "Many moderate liberals"],
+      "examples": ["Prima facie duties", "Lexical priority", "Reflective equilibrium"]
+    },
+    "pluralist": {
+      "name": "Strong Value Pluralism",
+      "description": "Many irreducible, incommensurable values exist; tragic conflicts are unavoidable; no master value can resolve all dilemmas",
+      "philosophers": ["Isaiah Berlin", "Bernard Williams", "Stuart Hampshire", "Max Weber"],
+      "examples": ["Liberty vs equality as genuine conflict", "Tragic dilemmas", "Incommensurable goods"]
+    }
+  },
+  "questions": [
+    {
+      "id": "value_monist_pluralist",
+      "type": "scenario",
+      "text": "King Agamemnon faces an impossible choice: the goddess Artemis demands he sacrifice his daughter Iphigenia, or his army will remain becalmed and thousands of soldiers will starve. He loves his daughter, but he also has duties to his men and to Greece. Assuming both outcomes are certain, is there a 'right answer' to this dilemma?",
+      "discriminates": ["monist", "pluralist"],
+      "options": [
+        {
+          "text": "Yes, though it's heartbreaking - the universe has a moral order, and even in agony, there is a right path if we can see it clearly; Agamemnon's grief doesn't mean there's no answer",
+          "effects": { "monist": 2, "pluralist": -1 }
+        },
+        {
+          "text": "No - this is a genuine tragic dilemma where two incommensurable values collide; either choice involves real moral loss, and there may be no 'right' answer",
+          "effects": { "pluralist": 2, "monist": -1 }
+        },
+        {
+          "text": "Probably - while agonizingly difficult, careful moral reasoning using multiple considerations should point toward the better choice",
+          "effects": { "moderate": 2 }
+        }
+      ],
+      "tags": ["tragic_dilemma", "agamemnon", "greek_tragedy", "incommensurability"],
+      "source": "Aeschylus's Agamemnon / Bernard Williams on moral dilemmas",
+      "notes": "The classic tragic dilemma. Tests whether respondent believes all moral conflicts are theoretically resolvable."
+    },
+    {
+      "id": "value_monist_moderate",
+      "type": "scenario",
+      "text": "A hospital administrator must allocate a limited supply of a life-saving drug. Option A saves 10 elderly patients who each have 2 years to live. Option B saves 5 young patients who each have 40 years to live. Can we determine which allocation is morally correct?",
+      "discriminates": ["monist", "moderate"],
+      "options": [
+        {
+          "text": "Yes, painfully - we honor all these lives by being clear-eyed about how to do the most good; pretending we can't compare means abandoning our responsibility to choose wisely",
+          "effects": { "monist": 2, "moderate": -1 }
+        },
+        {
+          "text": "Not definitively - multiple valid considerations (total lives, life-years, equality of treatment) must be weighed; reasonable people could disagree",
+          "effects": { "moderate": 2, "monist": -1 }
+        },
+        {
+          "text": "There's no way to compare these - the value of each human life is incommensurable; any choice involves genuine moral loss",
+          "effects": { "pluralist": 2 }
+        }
+      ],
+      "tags": ["medical_ethics", "allocation", "qaly", "utilitarianism"],
+      "source": "Based on real healthcare rationing debates",
+      "notes": "Tests whether there's one master metric (monism) or multiple considerations that must be weighed (moderate). The pluralist position is that even weighing is impossible."
+    },
+    {
+      "id": "value_moderate_pluralist",
+      "type": "scenario",
+      "text": "A brilliant scientist must choose: pursue research that could cure cancer (benefiting humanity) or spend her remaining years caring for her aging mother who needs her (family devotion). She cannot do both adequately. How should she think about this choice?",
+      "discriminates": ["moderate", "pluralist"],
+      "options": [
+        {
+          "text": "Weigh the considerations carefully - the number of lives saved vs. the depth of filial obligation - and reach a reasoned conclusion about the better choice",
+          "effects": { "moderate": 2, "pluralist": -1 }
+        },
+        {
+          "text": "Accept that scientific contribution and family devotion are genuinely different goods that cannot be compared on any common scale - she must simply choose, knowing she loses something real either way",
+          "effects": { "pluralist": 2, "moderate": -1 }
+        },
+        {
+          "text": "Recognize that love for her mother and love for humanity both flow from the same deep source - and that source can guide her to the choice that honors both, even if one must take priority",
+          "effects": { "monist": 2 }
+        }
+      ],
+      "tags": ["career_family", "incommensurability", "life_choices", "tragic_choice"],
+      "source": "Isaiah Berlin on the plurality of human goods",
+      "notes": "Tests whether multiple values can be weighed and balanced (moderate) or are genuinely incommensurable (pluralist)."
+    }
+  ],
+  "design_notes": {
+    "pairs_distinguished": {
+      "monist_pluralist": "value_monist_pluralist - Agamemnon's sacrifice",
+      "monist_moderate": "value_monist_moderate - Hospital drug allocation",
+      "moderate_pluralist": "value_moderate_pluralist - Scientist: cancer research vs. caring for mother"
+    },
+    "coverage": "Each question has 3 options, one clearly aligned with each of the 3 positions",
+    "total_questions": 3,
+    "note": "With 3 positions, we need 3 pairs to distinguish (3×2/2=3). Each question targets one specific pair."
+  }
+}

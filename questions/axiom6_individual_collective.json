@@ -1,0 +1,105 @@
+{
+  "axiom": "individual_collective",
+  "description": "What is the relationship between the individual and society? Whose interests take priority?",
+  "positions": {
+    "individualist": {
+      "name": "Strong Individualism",
+      "description": "Individual rights and autonomy are primary; society exists to serve individuals",
+      "philosophers": ["Locke", "Mill", "Nozick", "Rand"],
+      "examples": ["Natural rights", "Self-ownership", "Minimal state", "Liberty as non-interference"]
+    },
+    "moderate": {
+      "name": "Balanced/Liberal",
+      "description": "Both individual rights and social obligations matter; seek balance",
+      "philosophers": ["Rawls", "Dworkin", "Most modern liberals"],
+      "examples": ["Rights with responsibilities", "Fair distribution", "Social contract"]
+    },
+    "collectivist": {
+      "name": "Collectivist/Communitarian",
+      "description": "The community and common good are primary; individuals are shaped by society",
+      "philosophers": ["Confucius", "Marx", "Communitarians (Sandel, MacIntyre)"],
+      "examples": ["Common good", "Solidarity", "Embedded self", "Civic virtue"]
+    }
+  },
+  "questions": [
+    {
+      "id": "indcoll_individualist_collectivist",
+      "type": "scenario",
+      "text": "During a severe housing crisis, the government proposes seizing empty investment properties owned by absentee landlords to house homeless families. The landlords bought the properties legally and have done nothing wrong. Is this justified?",
+      "discriminates": ["individualist", "collectivist"],
+      "options": [
+        {
+          "text": "Absolutely not - property rights are nearly sacred; the government cannot simply take what people legitimately own, even for good causes",
+          "effects": { "individualist": 2, "collectivist": -1 }
+        },
+        {
+          "text": "Absolutely yes - housing is a basic need and the common good clearly outweighs the property claims of people who aren't even using these homes",
+          "effects": { "collectivist": 2, "individualist": -1 }
+        },
+        {
+          "text": "Only with fair compensation and strict limits - property rights matter, but so does the genuine public interest; we need safeguards for both",
+          "effects": { "moderate": 2 }
+        }
+      ],
+      "tags": ["property_rights", "housing_crisis", "eminent_domain", "common_good"],
+      "source": "Based on real debates about housing policy and property seizure",
+      "notes": "Tests whether individual property rights can be overridden for collective benefit. Stark contrast between individualist and collectivist."
+    },
+    {
+      "id": "indcoll_individualist_moderate",
+      "type": "scenario",
+      "text": "A gifted violinist trained at a prestigious conservatory entirely on public scholarships. Now a famous performer earning millions, she donates nothing to charity and pays only legally required taxes (using every available loophole). Critics say she owes society for her education. Is she behaving immorally?",
+      "discriminates": ["individualist", "moderate"],
+      "options": [
+        {
+          "text": "No - she fulfilled her legal obligations; beyond that, how she uses her talents and money is entirely her choice; no one is entitled to her generosity",
+          "effects": { "individualist": 2, "moderate": -1 }
+        },
+        {
+          "text": "Somewhat - she has some moral obligation to give back to a society that invested in her, even if it can't be legally compelled; voluntary gratitude is appropriate",
+          "effects": { "moderate": 2, "individualist": -1 }
+        },
+        {
+          "text": "Yes, strongly - her talents were developed through collective investment; she owes substantial service or contribution to the community that made her success possible",
+          "effects": { "collectivist": 2 }
+        }
+      ],
+      "tags": ["social_obligation", "talents", "gratitude", "public_investment"],
+      "source": "Rawlsian debates about talents as social resources",
+      "notes": "Tests the subtle distinction between pure individualism (no moral obligation) and moderate view (some voluntary obligation)."
+    },
+    {
+      "id": "indcoll_moderate_collectivist",
+      "type": "scenario",
+      "text": "A small town's only factory will close unless the government provides a massive bailout funded by taxes from citizens in other regions. The factory employs most of the town. Should the government intervene?",
+      "discriminates": ["moderate", "collectivist"],
+      "options": [
+        {
+          "text": "Only if it meets careful cost-benefit criteria - we have some obligations to help struggling communities, but we can't sacrifice economic efficiency for every failing business",
+          "effects": { "moderate": 2, "collectivist": -1 }
+        },
+        {
+          "text": "Yes - communities and their ways of life have value beyond economic calculation; solidarity means we don't abandon people whose town is their whole identity",
+          "effects": { "collectivist": 2, "moderate": -1 }
+        },
+        {
+          "text": "No - the factory failed for business reasons; using taxes to prop it up violates the rights of taxpayers elsewhere and distorts the market",
+          "effects": { "individualist": 2 }
+        }
+      ],
+      "tags": ["bailout", "community", "solidarity", "economic_efficiency"],
+      "source": "Based on real debates about factory closures and regional policy",
+      "notes": "Tests the subtle distinction between moderate view (some help, with limits) and collectivist view (community preservation trumps efficiency)."
+    }
+  ],
+  "design_notes": {
+    "pairs_distinguished": {
+      "individualist_collectivist": "indcoll_individualist_collectivist - Property seizure for housing",
+      "individualist_moderate": "indcoll_individualist_moderate - Gifted violinist owes society?",
+      "moderate_collectivist": "indcoll_moderate_collectivist - Factory bailout for town survival"
+    },
+    "coverage": "Each question has 3 options, one clearly aligned with each of the 3 positions",
+    "total_questions": 3,
+    "note": "With 3 positions, we need 3 pairs to distinguish (3×2/2=3). Each question targets one specific pair while providing options for all 3 positions."
+  }
+}

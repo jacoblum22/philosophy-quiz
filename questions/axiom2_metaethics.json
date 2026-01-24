@@ -1,0 +1,211 @@
+{
+  "axiom": "metaethics",
+  "description": "What is the nature of moral claims? Do moral facts exist?",
+  "positions": {
+    "moral_realism": {
+      "name": "Moral Realism",
+      "description": "Moral facts exist independently of what anyone thinks",
+      "philosophers": ["Moore", "Shafer-Landau", "Enoch", "Parfit"]
+    },
+    "constructivism": {
+      "name": "Moral Constructivism",
+      "description": "Moral truths are constructed through rational agreement or procedure",
+      "philosophers": ["Rawls", "Korsgaard", "Scanlon", "Street"]
+    },
+    "expressivism": {
+      "name": "Expressivism/Emotivism",
+      "description": "Moral claims express our practical commitments and evaluative stances rather than describing facts; includes quasi-realism, which holds these foundations can still support truth-talk and moral reasoning",
+      "philosophers": ["Ayer", "Stevenson", "Blackburn", "Gibbard"]
+    },
+    "error_theory": {
+      "name": "Error Theory",
+      "description": "Moral claims try to state facts but are all false (no moral facts exist)",
+      "philosophers": ["Mackie", "Joyce", "Olson"]
+    }
+  },
+  "questions": [
+    {
+      "id": "meta_empty_universe",
+      "type": "scenario",
+      "text": "Imagine a universe where no minds exist - no humans, no aliens, no gods, nothing that thinks or reasons, and none ever will. In this completely empty universe, is the statement 'Torturing innocents is wrong' true?",
+      "discriminates": ["moral_realism", "constructivism"],
+      "options": [
+        {
+          "text": "Yes - moral truths are like mathematical truths; '2+2=4' is true even in an empty universe, and so is 'torture is wrong'",
+          "effects": { "moral_realism": 2, "constructivism": -1 }
+        },
+        {
+          "text": "No - moral truths depend on there being rational minds who could deliberate; no possible minds means no moral truths",
+          "effects": { "constructivism": 2, "moral_realism": -1 }
+        },
+        {
+          "text": "The question misunderstands moral language - when we say something is 'wrong,' we're taking a stand, committing to a way of living; without beings who can make such commitments, moral claims have no home",
+          "effects": { "expressivism": 2 }
+        },
+        {
+          "text": "No - but not because of the empty universe; there are no moral truths in ANY universe",
+          "effects": { "error_theory": 2 }
+        }
+      ],
+      "tags": ["empty_universe", "mind_independence", "mathematical_analogy"],
+      "source": "Mind-independence criterion in metaethics",
+      "notes": "Tests whether moral truths exist independently of ALL minds (realism: yes, like math) or require at least possible rational minds (constructivism: no minds = no moral truths). The key is whether morality is more like math (mind-independent) or more like law (requires minds)."
+    },
+    {
+      "id": "meta_contradiction",
+      "type": "scenario",
+      "text": "Maria and John are arguing heatedly about meat-eating. Maria declares 'Eating meat IS wrong!' John replies 'No, it is NOT wrong!' Are they actually contradicting each other - the way they would if Maria said 'The door is open' and John said 'No, it's closed'?",
+      "discriminates": ["moral_realism", "expressivism"],
+      "options": [
+        {
+          "text": "Yes, they genuinely contradict each other - one of them is right about a moral fact, and one is wrong",
+          "effects": { "moral_realism": 2, "expressivism": -1 }
+        },
+        {
+          "text": "Yes, they contradict - they've reached different conclusions through moral reasoning, and at most one conclusion is valid",
+          "effects": { "constructivism": 2 }
+        },
+        {
+          "text": "They're in genuine disagreement, but not about facts out there in the world - they hold incompatible values and commitments about how to live; this is a real clash, just not a factual one",
+          "effects": { "expressivism": 2, "moral_realism": -1 }
+        },
+        {
+          "text": "They THINK they're contradicting about facts, but they're both wrong - there's no moral fact about meat-eating",
+          "effects": { "error_theory": 2 }
+        }
+      ],
+      "tags": ["moral_disagreement", "contradiction", "attitudes"],
+      "source": "Debate between cognitivism and non-cognitivism",
+      "notes": "Tests whether moral claims are genuine assertions that can contradict (realism) or expressions of attitude that merely clash (expressivism). The door analogy makes the factual interpretation vivid."
+    },
+    {
+      "id": "meta_historians",
+      "type": "scenario",
+      "text": "Two historians study an ancient civilization that believed the Earth was flat and practiced human sacrifice. Historian A says: 'They were wrong about geography AND wrong about morality.' Historian B says: 'They were wrong about geography, but morality is different - there's no moral fact they got wrong.' Who is closer to the truth?",
+      "discriminates": ["moral_realism", "error_theory"],
+      "options": [
+        {
+          "text": "Historian A - moral claims can be objectively wrong just like factual claims about geography",
+          "effects": { "moral_realism": 2, "error_theory": -1 }
+        },
+        {
+          "text": "Historian A - their moral reasoning was flawed by the standards any rational agent would accept",
+          "effects": { "constructivism": 2 }
+        },
+        {
+          "text": "Historian A's language works - we can and should say 'they were morally wrong.' But this wrongness isn't a mind-independent fact like their geographical error; it's grounded in values we can defend under reflection",
+          "effects": { "expressivism": 2 }
+        },
+        {
+          "text": "Historian B is onto something - there are no moral facts to be wrong about, though we still use moral language",
+          "effects": { "error_theory": 2, "moral_realism": -1 }
+        }
+      ],
+      "tags": ["moral_facts", "geography_analogy", "ancient_civilization"],
+      "source": "Comparison of moral and factual claims",
+      "notes": "Tests whether there are moral FACTS to be wrong about (realism) or whether moral discourse, unlike geography, doesn't track facts (error theory). Both realism and error theory are cognitivist, but they disagree on whether moral claims SUCCEED in stating facts."
+    },
+    {
+      "id": "meta_all_facts",
+      "type": "scenario",
+      "text": "Two philosophers know every non-moral fact about torture - the psychology, the suffering involved, the neurological effects, the societal consequences, everything. They reason carefully and honestly, yet reach opposite conclusions: one says torture is always wrong, the other says it's sometimes acceptable. What does this tell us?",
+      "discriminates": ["constructivism", "expressivism"],
+      "options": [
+        {
+          "text": "At least one is mistaken - knowing all facts doesn't guarantee grasping the moral truth; there IS a correct answer they should both reach",
+          "effects": { "moral_realism": 2 }
+        },
+        {
+          "text": "Under truly ideal reasoning, they WOULD converge - if they disagree, something must be imperfect about how they're reasoning",
+          "effects": { "constructivism": 2, "expressivism": -1 }
+        },
+        {
+          "text": "They COULD both be reasoning flawlessly yet still disagree - like two people who know everything about a painting but one loves it and one doesn't; neither is 'wrong'",
+          "effects": { "expressivism": 2, "constructivism": -1 }
+        },
+        {
+          "text": "Neither conclusion is correct - there's no moral fact about torture for anyone to get right",
+          "effects": { "error_theory": 2 }
+        }
+      ],
+      "tags": ["ideal_knowledge", "convergence", "disagreement", "art_analogy"],
+      "source": "Debate on whether full information guarantees moral convergence",
+      "notes": "Tests whether ideal reasoners with full information WOULD converge (constructivism) or COULD legitimately disagree (expressivism). The art analogy makes expressivism intuitive: knowing everything about a painting doesn't mean you'll love it."
+    },
+    {
+      "id": "meta_council",
+      "type": "scenario",
+      "text": "After centuries of moral progress, humanity establishes a Global Ethics Council using perfect procedures - fully informed, completely impartial, ideally rational deliberation. They unanimously conclude that capital punishment is wrong. A skeptic challenges them: 'But is capital punishment REALLY wrong, or have you just reached agreement?' What should the Council say?",
+      "discriminates": ["constructivism", "error_theory"],
+      "options": [
+        {
+          "text": "'We've discovered a moral truth that was always there - our procedures helped us find it'",
+          "effects": { "moral_realism": 2 }
+        },
+        {
+          "text": "'Our procedure IS what makes it really wrong - proper rational agreement just IS what moral truth means'",
+          "effects": { "constructivism": 2, "error_theory": -1 }
+        },
+        {
+          "text": "'Yes, we can call it 'really wrong' - moral language earns that right through our practices; what we've achieved is deep convergence in how we commit to living, not discovery of cosmic facts'",
+          "effects": { "expressivism": 2 }
+        },
+        {
+          "text": "'Honestly? We've just reached agreement. There's no 'really wrong' - we've created social consensus, not discovered truth'",
+          "effects": { "error_theory": 2, "constructivism": -1 }
+        }
+      ],
+      "tags": ["rational_procedure", "consensus", "moral_truth"],
+      "source": "Constructivist vs error theory debate",
+      "notes": "Tests whether perfect rational procedures CREATE moral truth (constructivism) or whether no procedure can create what doesn't exist (error theory). Both reject mind-independent facts, but constructivism says truth CAN be constructed."
+    },
+    {
+      "id": "meta_logic",
+      "type": "scenario",
+      "text": "Consider this argument: 'If stealing is wrong, then getting your little brother to steal for you is also wrong. Stealing IS wrong. Therefore, getting your brother to steal is wrong.' This argument SEEMS logically valid - the conclusion follows from the premises. But here's a puzzle: logical arguments require statements that can be TRUE or FALSE. Can 'Stealing is wrong' be true or false, or is it more like 'Boo, stealing!' which can't be?",
+      "discriminates": ["expressivism", "error_theory"],
+      "options": [
+        {
+          "text": "It can be true or false, and it's TRUE - so the argument works just like any other valid argument",
+          "effects": { "moral_realism": 2 }
+        },
+        {
+          "text": "It can be true or false - it's true by the standards of rational agreement - so the logic works",
+          "effects": { "constructivism": 2 }
+        },
+        {
+          "text": "This puzzle shows we need a richer theory of moral language - moral claims function in complex ways, including in logical arguments, but ultimately they express our practical commitments, not descriptions of facts",
+          "effects": { "expressivism": 2, "error_theory": -1 }
+        },
+        {
+          "text": "The argument works because 'Stealing is wrong' IS the kind of claim that can be true or false - it's just that it's actually FALSE (there are no moral facts)",
+          "effects": { "error_theory": 2, "expressivism": -1 }
+        }
+      ],
+      "tags": ["logic", "embedding", "truth_aptness", "frege_geach"],
+      "source": "The Frege-Geach problem in metaethics",
+      "notes": "Tests whether moral claims are truth-apt (error theory: yes, but all false) or non-truth-apt (expressivism: they express attitudes, not beliefs). This is the famous 'embedding problem' - moral claims appear in logical arguments, suggesting they must be capable of being true/false."
+    }
+  ],
+  "design_notes": {
+    "pairs_distinguished": {
+      "moral_realism_constructivism": "meta_empty_universe - Tests whether moral truths exist even with NO possible minds (realism: yes, like math) or require at least possible rational minds (constructivism: no minds = no moral truths)",
+      "moral_realism_expressivism": "meta_contradiction - Tests whether moral disagreement is genuine contradiction (realism) or clashing values (expressivism)",
+      "moral_realism_error_theory": "meta_historians - Tests whether there are moral facts to be WRONG about (realism: yes) or not (error theory: no, though we use moral language)",
+      "constructivism_expressivism": "meta_all_facts - Tests whether ideal reasoners with full info WOULD converge (constructivism) or COULD legitimately disagree (expressivism) - like knowing everything about art doesn't mean you'll love it",
+      "constructivism_error_theory": "meta_council - Tests whether perfect procedures CREATE moral truth (constructivism: yes) or cannot create what doesn't exist (error theory: no)",
+      "expressivism_error_theory": "meta_logic - Tests whether moral claims are truth-apt (error theory: yes but false) or not truth-apt (expressivism: they express practical commitments)"
+    },
+    "coverage": "Each question has 4 options, one clearly aligned with each of the 4 positions",
+    "total_questions": 6,
+    "note_on_relativism": "Moral relativism is not included as a separate category. Relativism says moral claims are true RELATIVE to cultures/individuals, which is distinct from all four positions here. Most academic philosophers reject naive cultural relativism due to problems like the tolerance paradox. Expressivism is often confused with relativism but differs crucially: expressivism says moral claims don't express truths AT ALL (relative or otherwise), they express practical commitments.",
+    "unique_experiments": [
+      "Empty universe - are moral truths like mathematical truths?",
+      "Maria and John arguing - nature of moral disagreement",
+      "Historians judging ancient culture - moral facts vs factual facts",
+      "Full knowledge disagreement - could ideal reasoners disagree? (art analogy)",
+      "Perfect Ethics Council - can procedures create truth?",
+      "Logical argument embedding - truth-aptness of moral claims"
+    ]
+  }
+}

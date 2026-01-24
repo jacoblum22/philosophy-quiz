@@ -1,0 +1,206 @@
+{
+  "axiom": "scope",
+  "description": "Who or what deserves moral consideration? How wide is the moral circle?",
+  "positions": {
+    "narrow_human": {
+      "name": "Narrow Human-Centric",
+      "description": "Primary obligations are to close community - family, nation, in-group",
+      "philosophers": ["Communitarians", "Some Confucians", "Burke"],
+      "examples": ["Family first", "Compatriots before strangers", "Concentric circles of obligation"]
+    },
+    "universal_human": {
+      "name": "Universal Humanist",
+      "description": "Equal moral consideration for all humans, regardless of proximity or relation",
+      "philosophers": ["Kant", "Enlightenment thinkers", "Human rights theorists"],
+      "examples": ["Human dignity is universal", "All humans deserve equal moral standing"]
+    },
+    "sentientist": {
+      "name": "Sentientist / Wide Circle",
+      "description": "Moral consideration extends to all sentient beings capable of suffering",
+      "philosophers": ["Singer", "Bentham", "Regan"],
+      "examples": ["Animal rights", "The capacity to suffer is what matters", "Speciesism is wrong"]
+    },
+    "ecocentric": {
+      "name": "Ecocentric / Biocentric",
+      "description": "Moral consideration extends to ecosystems, species, or all life",
+      "philosophers": ["Leopold", "Naess", "Schweitzer"],
+      "examples": ["Land ethic", "Deep ecology", "Reverence for all life"]
+    }
+  },
+  "questions": [
+    {
+      "id": "scope_narrow_universal",
+      "type": "scenario",
+      "text": "You have $10,000 to donate. A local charity can use it to provide job training for 10 people in your community who you've seen struggling. A global charity can use the same amount to save 5 lives through malaria prevention in a country you've never visited. Which donation is morally better?",
+      "discriminates": ["narrow_human", "universal_human"],
+      "options": [
+        {
+          "text": "The local charity - we have stronger moral bonds to our own community; proximity creates real obligations",
+          "effects": { "narrow_human": 2, "universal_human": -1 }
+        },
+        {
+          "text": "The global charity - a life is a life; five lives saved matters more than ten lives improved, regardless of distance",
+          "effects": { "universal_human": 2, "narrow_human": -1 }
+        },
+        {
+          "text": "Whichever reduces more total suffering - and that calculation should include animal suffering from disease in both regions too",
+          "effects": { "sentientist": 2 }
+        },
+        {
+          "text": "Consider the environmental sustainability of each intervention - does it strengthen or weaken local ecosystems?",
+          "effects": { "ecocentric": 2 }
+        }
+      ],
+      "tags": ["effective_altruism", "proximity", "global_vs_local", "charity"],
+      "source": "Inspired by effective altruism debates",
+      "notes": "Tests whether proximity creates stronger moral obligations (narrow) or all humans deserve equal consideration (universal)."
+    },
+    {
+      "id": "scope_narrow_sentientist",
+      "type": "scenario",
+      "text": "Your elderly grandmother's only joy is her small backyard chicken coop. The chickens live in cramped conditions that cause them chronic discomfort. An animal welfare inspector says the chickens are suffering. Your grandmother says the chickens give her life meaning in her final years. What should happen?",
+      "discriminates": ["narrow_human", "sentientist"],
+      "options": [
+        {
+          "text": "Keep the chickens as they are - my grandmother's wellbeing and our family bonds matter more than chicken comfort",
+          "effects": { "narrow_human": 2, "sentientist": -1 }
+        },
+        {
+          "text": "Rehome the chickens - animal suffering is animal suffering, even when caused by someone I love",
+          "effects": { "sentientist": 2, "narrow_human": -1 }
+        },
+        {
+          "text": "Find a compromise - all humans deserve consideration, including my grandmother, but we should minimize the chickens' suffering where possible",
+          "effects": { "universal_human": 2 }
+        },
+        {
+          "text": "Consider the chickens as part of a small backyard ecosystem - what arrangement supports overall ecological health?",
+          "effects": { "ecocentric": 2 }
+        }
+      ],
+      "tags": ["family", "animal_welfare", "conflict", "chickens"],
+      "notes": "Tests whether family obligations can override animal welfare concerns. Puts narrow human bonds against sentient suffering directly."
+    },
+    {
+      "id": "scope_narrow_ecocentric",
+      "type": "scenario",
+      "text": "Your coastal hometown depends on a fishing industry that has sustained families for generations. Marine biologists warn that continued fishing at current rates will collapse the local ecosystem within 20 years, devastating fish populations and coral reefs. Restricting fishing now would end your community's traditional way of life. What's the right priority?",
+      "discriminates": ["narrow_human", "ecocentric"],
+      "options": [
+        {
+          "text": "Protect the community's traditional livelihood - our obligations to our own people and their way of life come first",
+          "effects": { "narrow_human": 2, "ecocentric": -1 }
+        },
+        {
+          "text": "Protect the ecosystem - the reef and fish populations have intrinsic value beyond human use; traditions can adapt",
+          "effects": { "ecocentric": 2, "narrow_human": -1 }
+        },
+        {
+          "text": "Consider all humans affected - if the ecosystem collapses, future generations everywhere lose; restrict fishing for humanity's sake",
+          "effects": { "universal_human": 2 }
+        },
+        {
+          "text": "The fish are sentient beings being killed - reduce fishing to minimize the suffering of conscious creatures",
+          "effects": { "sentientist": 2 }
+        }
+      ],
+      "tags": ["fishing", "community", "ecosystem", "tradition", "sustainability"],
+      "source": "Based on real debates about fishing communities and marine conservation",
+      "notes": "Tests whether community bonds and traditions can override ecological concerns."
+    },
+    {
+      "id": "scope_universal_sentientist",
+      "type": "scenario",
+      "text": "A new pharmaceutical can save 1,000 human lives per year. Testing it requires experiments on 50 chimpanzees that will cause them significant suffering - chimps who have complex emotions, form deep bonds, and clearly experience pain much like humans do. Should the testing proceed?",
+      "discriminates": ["universal_human", "sentientist"],
+      "options": [
+        {
+          "text": "Yes - human lives have special moral status; saving a thousand humans justifies causing animal suffering",
+          "effects": { "universal_human": 2, "sentientist": -1 }
+        },
+        {
+          "text": "No - causing severe suffering to 50 highly sentient beings cannot be justified even to save humans; sentience, not species, matters",
+          "effects": { "sentientist": 2, "universal_human": -1 }
+        },
+        {
+          "text": "Prioritize testing volunteers from my own community who understand the risks - our bonds create special obligations",
+          "effects": { "narrow_human": 2 }
+        },
+        {
+          "text": "Consider whether the drug's production will harm ecosystems - the environmental footprint matters beyond individual suffering",
+          "effects": { "ecocentric": 2 }
+        }
+      ],
+      "tags": ["animal_testing", "chimpanzees", "medical_research", "speciesism"],
+      "source": "Classic medical ethics dilemma",
+      "notes": "Tests whether human lives have special moral status over other sentient beings. Chimps chosen because their similarity to humans makes the case harder."
+    },
+    {
+      "id": "scope_universal_ecocentric",
+      "type": "scenario",
+      "text": "A remote human tribe of 200 people lives in the last habitat of an endangered plant species found nowhere else on Earth. Relocating the tribe (with compensation) would save the species. Letting them stay means the plant goes extinct forever. Which should take priority?",
+      "discriminates": ["universal_human", "ecocentric"],
+      "options": [
+        {
+          "text": "The humans - no plant species is worth displacing human beings; human dignity is paramount",
+          "effects": { "universal_human": 2, "ecocentric": -1 }
+        },
+        {
+          "text": "The species - a unique life form that took millions of years to evolve has value that outweighs 200 humans' location preferences",
+          "effects": { "ecocentric": 2, "universal_human": -1 }
+        },
+        {
+          "text": "Consider the tribe's own traditions and community bonds - their ancestral connection to this land creates special obligations",
+          "effects": { "narrow_human": 2 }
+        },
+        {
+          "text": "Does the plant support sentient animal life? If so, consider those animals' welfare in the calculation",
+          "effects": { "sentientist": 2 }
+        }
+      ],
+      "tags": ["endangered_species", "indigenous_people", "conservation", "relocation"],
+      "source": "Based on real conservation vs. indigenous rights debates",
+      "notes": "Tests whether human interests always trump species/ecosystem preservation. The compensation offer removes claims of injustice."
+    },
+    {
+      "id": "scope_sentientist_ecocentric",
+      "type": "scenario",
+      "text": "An invasive deer population is destroying a forest ecosystem. Without intervention, dozens of native plant and animal species will go extinct. Wildlife managers propose culling 500 deer - a quick death, but death nonetheless for sentient creatures who want to live. What's the right choice?",
+      "discriminates": ["sentientist", "ecocentric"],
+      "options": [
+        {
+          "text": "Don't cull - each deer is a sentient individual with a life that matters to them; we can't kill 500 conscious beings for ecological goals",
+          "effects": { "sentientist": 2, "ecocentric": -1 }
+        },
+        {
+          "text": "Cull them - the health of the whole ecosystem matters more than individual deer; species and habitats have value beyond individual sentient lives",
+          "effects": { "ecocentric": 2, "sentientist": -1 }
+        },
+        {
+          "text": "Cull them - humans need healthy forests for our own flourishing; this is about human interests, not ecosystem value per se",
+          "effects": { "universal_human": 2 }
+        },
+        {
+          "text": "If my community depends on this forest, cull them; if not, let nature take its course - our obligations are to our own people first",
+          "effects": { "narrow_human": 2 }
+        }
+      ],
+      "tags": ["deer_culling", "invasive_species", "ecosystem_management", "sentience"],
+      "source": "Based on real wildlife management debates",
+      "notes": "Tests whether individual sentient welfare or ecosystem health takes priority. A classic tension in environmental ethics."
+    }
+  ],
+  "design_notes": {
+    "pairs_distinguished": {
+      "narrow_human_universal_human": "scope_narrow_universal - Local vs. global charity",
+      "narrow_human_sentientist": "scope_narrow_sentientist - Grandmother's chickens",
+      "narrow_human_ecocentric": "scope_narrow_ecocentric - Fishing community vs. reef",
+      "universal_human_sentientist": "scope_universal_sentientist - Chimp testing for human medicine",
+      "universal_human_ecocentric": "scope_universal_ecocentric - Tribe vs. endangered plant",
+      "sentientist_ecocentric": "scope_sentientist_ecocentric - Deer culling for ecosystem"
+    },
+    "coverage": "Each question has 4 options, one clearly aligned with each of the 4 positions",
+    "total_questions": 6,
+    "note": "With 4 positions, we need 6 pairs to distinguish (4×3/2=6). Each question targets one specific pair while providing options for all 4 positions."
+  }
+}
