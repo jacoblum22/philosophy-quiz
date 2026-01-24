@@ -1473,8 +1473,8 @@
            ========================================== */
         .authority-compass {
             position: relative;
-            width: 550px;
-            height: 550px;
+            width: min(550px, 90vw);
+            height: min(550px, 90vw);
             margin: 0 auto -80px;
         }
         
@@ -4128,7 +4128,15 @@
             const mode = container.dataset.mode;
             const finalPosition = container.dataset.finalPosition;
             
-            if (!needle) return;
+            if (!needle) {
+                // Fallback: if needle not found, still reveal the title/subtitle
+                const slide = container.closest('.wrapped-slide');
+                const title = slide?.querySelector('.wrapped-slide-title');
+                const subtitle = slide?.querySelector('.wrapped-slide-subtitle');
+                if (title) title.classList.add('revealed');
+                if (subtitle) subtitle.classList.add('revealed');
+                return;
+            }
             
             // Reset all icons to dimmed
             icons.forEach(icon => icon.classList.remove('lit'));
@@ -4144,6 +4152,15 @@
                 needle.classList.remove('teaser');
                 needle.classList.add('reveal');
                 animateAuthoritySwing(container, needle, icons, finalPosition);
+            } else if (mode === 'reveal') {
+                // Fallback: if no finalPosition, still reveal the title/subtitle after a delay
+                setTimeout(() => {
+                    const slide = container.closest('.wrapped-slide');
+                    const title = slide?.querySelector('.wrapped-slide-title');
+                    const subtitle = slide?.querySelector('.wrapped-slide-subtitle');
+                    if (title) title.classList.add('revealed');
+                    if (subtitle) subtitle.classList.add('revealed');
+                }, 1000);
             }
         }
         
