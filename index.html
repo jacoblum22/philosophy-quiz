@@ -1985,7 +1985,9 @@
             <div class="welcome-text">
                 <p>You'll be presented with 50 scenarios and questions designed to reveal how you think about ethics, meaning, and the good life.</p>
                 <p>There are no right or wrong answers, only your honest intuitions. Some questions present difficult dilemmas; others ask what you genuinely believe.</p>
-                <p>Take your time. Your results will show where you fall on 9 fundamental philosophical dimensions.</p>
+                <p><strong>Important:</strong> Answer based on what you think <em>should</em> be done—what's right or good—not what you think you'd actually do in the moment. We're exploring your philosophical ideals, not predicting your behavior.</p>
+                <p>This will take about 10–15 minutes. Your progress is automatically saved, so you can leave and come back if needed.</p>
+                <p style="font-size: 0.95rem; color: var(--text-muted);">Note: No quiz can fully capture the nuance of any philosophical tradition. These results are a starting point for reflection, not a definitive label.</p>
             </div>
             <button class="btn btn-primary" onclick="startTest()">Begin the Journey</button>
         </div>
@@ -2241,6 +2243,40 @@
         let scores = {}; // axiom -> { position -> score }
         
         // ============================================
+        // PROGRESS SAVING FUNCTIONS
+        // ============================================
+        
+        function saveProgress() {
+            const progress = {
+                shuffledQuestionIds: shuffledQuestions.map(q => q.id),
+                currentIndex: currentIndex,
+                answers: answers,
+                scores: scores,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('philosophyQuizProgress', JSON.stringify(progress));
+        }
+        
+        function loadProgress() {
+            const saved = localStorage.getItem('philosophyQuizProgress');
+            if (!saved) return null;
+            
+            try {
+                return JSON.parse(saved);
+            } catch (e) {
+                return null;
+            }
+        }
+        
+        function clearProgress() {
+            localStorage.removeItem('philosophyQuizProgress');
+        }
+        
+        function hasProgress() {
+            return localStorage.getItem('philosophyQuizProgress') !== null;
+        }
+        
+        // ============================================
         // LOAD QUESTIONS FROM JSON FILES
         // ============================================
         
@@ -2301,7 +2337,7 @@
         // START TEST
         // ============================================
         
-        async function startTest() {
+        async function startTest(resumeProgress = false) {
             if (allQuestions.length === 0) {
                 await loadQuestions();
             }
@@ -2313,11 +2349,26 @@
                 }
             }
             
-            // Shuffle questions
-            shuffledQuestions = shuffleArray(allQuestions);
-            
-            currentIndex = 0;
-            answers = {};
+            if (resumeProgress) {
+                // Resume from saved progress
+                const progress = loadProgress();
+                if (progress) {
+                    // Restore the same question order
+                    shuffledQuestions = progress.shuffledQuestionIds.map(id => 
+                        allQuestions.find(q => q.id === id)
+                    ).filter(q => q !== undefined);
+                    
+                    currentIndex = progress.currentIndex;
+                    answers = progress.answers;
+                    scores = progress.scores;
+                }
+            } else {
+                // Fresh start - shuffle questions
+                shuffledQuestions = shuffleArray(allQuestions);
+                currentIndex = 0;
+                answers = {};
+                clearProgress();
+            }
             
             showScreen('question-screen');
             document.getElementById('progress-container').style.display = 'block';
@@ -2421,6 +2472,9 @@
                 btn.classList.toggle('selected', idx === displayIdx);
             });
             
+            // Save progress after each answer
+            saveProgress();
+            
             document.getElementById('next-btn').disabled = false;
         }
         
@@ -2438,8 +2492,10 @@
         
         function nextQuestion() {
             currentIndex++;
+            saveProgress(); // Save position when navigating
             
             if (currentIndex >= shuffledQuestions.length) {
+                clearProgress(); // Clear progress when quiz is complete
                 showWrapped();
             } else {
                 renderQuestion();
@@ -2450,6 +2506,7 @@
         function previousQuestion() {
             if (currentIndex > 0) {
                 currentIndex--;
+                saveProgress(); // Save position when going back
                 renderQuestion();
             }
         }
@@ -4667,9 +4724,16 @@
         }
         
         function restartTest() {
-            // Clear saved results when restarting
+            // Clear saved results and progress when restarting
             localStorage.removeItem('philosophyQuizResults');
             localStorage.removeItem('philosophyQuizDate');
+            clearProgress();
+            
+            // Remove any dynamically added saved results notice
+            const savedNotice = document.querySelector('.saved-results-notice');
+            if (savedNotice) savedNotice.remove();
+            const progressNotice = document.querySelector('.progress-notice');
+            if (progressNotice) progressNotice.remove();
             
             showScreen('welcome-screen');
             document.getElementById('progress-container').style.display = 'none';
@@ -4721,8 +4785,43 @@
         async function init() {
             await loadQuestions();
             
-            // Check for saved results and update welcome screen
-            if (hasSavedResults()) {
+            const welcomeText = document.querySelector('.welcome-text');
+            
+            // Check for in-progress quiz first
+            if (hasProgress()) {
+                const progress = loadProgress();
+                const answeredCount = Object.keys(progress.answers).length;
+                const totalQuestions = progress.shuffledQuestionIds.length;
+                const percentComplete = Math.round((answeredCount / totalQuestions) * 100);
+                
+                const progressDiv = document.createElement('div');
+                progressDiv.className = 'progress-notice';
+                progressDiv.style.cssText = 'margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--bg-tertiary);';
+                progressDiv.innerHTML = `
+                    <p style="color: var(--accent-gold); margin-bottom: 0.5rem;">
+                        You have a quiz in progress (${percentComplete}% complete)
+                    </p>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                        ${answeredCount} of ${totalQuestions} questions answered
+                    </p>
+                    <button class="btn btn-primary" onclick="startTest(true)" style="margin-bottom: 0.75rem;">
+                        Continue Where You Left Off
+                    </button>
+                    <br>
+                    <button class="btn btn-secondary" onclick="clearProgress(); location.reload();" style="font-size: 0.85rem;">
+                        Start Over
+                    </button>
+                `;
+                welcomeText.appendChild(progressDiv);
+                
+                // Hide the default Begin button when there's progress
+                const beginBtn = welcomeText.nextElementSibling;
+                if (beginBtn && beginBtn.classList.contains('btn-primary')) {
+                    beginBtn.style.display = 'none';
+                }
+            }
+            // Check for saved results (completed quiz)
+            else if (hasSavedResults()) {
                 const saved = loadSavedResults();
                 const date = new Date(saved.date);
                 const dateStr = date.toLocaleDateString('en-US', { 
@@ -4732,7 +4831,6 @@
                 });
                 
                 // Add "View Previous Results" button to welcome screen
-                const welcomeText = document.querySelector('.welcome-text');
                 const savedDiv = document.createElement('div');
                 savedDiv.className = 'saved-results-notice';
                 savedDiv.innerHTML = `
